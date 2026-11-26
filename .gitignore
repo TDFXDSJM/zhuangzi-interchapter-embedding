@@ -27,6 +27,9 @@ tmp/
 temp/
 .preflight-cache.json
 preflight-report.txt
+.v1_import_cache.json
+v1_import_report.txt
+incoming_v1/
 
 # ---- 凭证：绝不入库 ----
 .env

@@ -1,17 +1,17 @@
 # 数据清单（由 scripts/preflight.py 自动生成，请勿手改）
 
-- 生成时间：2026-11-26T16:14:20+08:00
+- 生成时间：2026-11-26T16:32:12+08:00
 - 扫描根目录：`C:\Users\天隐龙泽\WorkBuddy\2026-11-21-13-46-17\dh-data-repo`
-- 文件数：49
-- 总体积：9.87 MB
+- 文件数：51
+- 总体积：9.88 MB
 
 | 相对路径 | 大小 (字节) | 类型 | SHA-256 | 标记 |
 |---|---:|---|---|---|
-| `.gitignore` | 905 | `(无扩展名)` | `4ff062db2e63c8f4231215d79cff93a7cc767752b157cc72917106e485cd17cb` | — |
+| `.gitignore` | 961 | `(无扩展名)` | `724f2c3b35adfae2a9a6a0205b152a7a93dd3ea87f61d3b395ae96f0ae47c5dc` | — |
 | `.zenodo.json` | 1226 | `.json` | `d6fed4a895155635598d69f98b6b471e43165571b1965c8e039e36adb7989bcd` | — |
 | `CITATION.cff` | 1551 | `.cff` | `94e11276286b8304aa7e4d801cbf723f6c64214e82c30d68917db3156a7bd39e` | — |
 | `LICENSE` | 18657 | `(无扩展名)` | `9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411` | — |
-| `README.md` | 5641 | `.md` | `bdf7bffeb87b9bdd003bd7a9a3b905cc0b5e6bed1bb27a4e5ab5dc2398ab9909` | — |
+| `README.md` | 6196 | `.md` | `42b40ad10f2120b53e88287cd0254ea7811ba4746a79abff7022c56396750132` | — |
 | `code/README.md` | 3115 | `.md` | `f6f2154cfbe3cd9d7cf52c0a559dcb0b5dfade6313fa21cb9a01dddec56e0a25` | — |
 | `code/analyze.py` | 18623 | `.py` | `670b0b4caf23315393cc866e7dcd0a6fc786d49a882df93b4e67a3e754485237` | — |
 | `code/chapters.json` | 245580 | `.json` | `32df686ac91a2c85f56ebe12ed7fb44d5e371e3d0ac75d3d28c0b8c3d09f3fa8` | — |
@@ -22,7 +22,8 @@
 | `code/vectorize.py` | 10846 | `.py` | `66f57527504a830dd052b2f10ede145845a426a72a9d90e357b0c7d80562ebe2` | 疑似个人信息：电子邮箱×1 |
 | `code/zhuangzi.txt` | 241854 | `.txt` | `d59f8af664d0e167ae4951c47437c3d63e2449c70ff1c316824281c6751757f1` | — |
 | `docs/DATA_DICTIONARY.md` | 5437 | `.md` | `5c3a1ec6d7dbf22f73bb1a037d3f0c9ad6457fc868c7f36326ca99d0dd6373e6` | — |
-| `docs/PUBLISHING.md` | 5211 | `.md` | `daca498dd3ec2ded81b50a6985b0c6cfa0e5e1d32e057c1189b6f2e8b5fa820b` | 疑似个人信息：电子邮箱×1 |
+| `docs/PUBLISHING.md` | 5796 | `.md` | `2922907c3f80545d28dd50a8451fd68841068d6df70bb7e3c6903fb994aa055c` | — |
+| `docs/V1_HANDOFF.md` | 4085 | `.md` | `c9d6d7b352229415bd98da98743214d52f16e75e98d943e9506a4d38cf3cdbd0` | — |
 | `figures/README.md` | 2999 | `.md` | `e16fd1c68ee31e66596a12f39aa2a8d542040c89b9c900d2b4384dd1a53bdde4` | — |
 | `figures/avg_distance_full_table.csv` | 3494 | `.csv` | `16ad4563815501bb114da6c6206a8b87010a2f9fce4f9830f91fa79357d02cd1` | — |
 | `figures/fig_mean_distance_bge_m3.png` | 312667 | `.png` | `e6d162ffbe674bde477021ce801cbe9205fc30e2ae4d217fbcd9e5615e02731b` | — |
@@ -56,3 +57,4 @@
 | `results/sikubert/heatmap_sikubert_weighted_mean.pdf` | 85269 | `.pdf` | `d790ba208cb9eb1cd8ece03ccee981fcd906b23884640d1cad9e3d31d66123e7` | — |
 | `results/sikubert/tsne_sikubert_weighted_mean.pdf` | 79190 | `.pdf` | `aaa2e60bc1ed99a0d3292a9df4a691782010532722e7d66e16b66cf030120fc2` | — |
 | `scripts/preflight.py` | 7992 | `.py` | `7522e519667866440abbff045d1f37b7ba680c882a8fcbbfb7da80297d22ec10` | — |
+| `scripts/prepare_v1.py` | 7578 | `.py` | `80b3e1491d434cc82af7afe161534120cca419447bfdc37a5089d0e2c076874d` | — |
