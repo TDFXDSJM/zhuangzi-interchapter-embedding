@@ -1,0 +1,34 @@
+{
+  "_comment": "Zenodo 仓库级元数据：GitHub-Zenodo 联动启用后，创建 release 时自动预填 deposit 表单。{{ }} 为待填字段；DOI 由 Zenodo 生成，不要手填。",
+  "title": "《庄子》篇目嵌入距离数据集：SikuBERT、BGE-M3 与 Qwen3-Embedding",
+  "description": "《庄子》33 篇在四个文本嵌入模型（SikuBERT、BGE-M3、Qwen3-Embedding-0.6B/8B）下的篇间平均余弦距离及排名；含分析代码、白文语料切分、加权平均结果矩阵、聚类与 t-SNE 数据及图表。配套论文《说剑》篇的文本归属与《庄子》文献系统再考——基于SikuBERT的《庄子》篇目研究。",
+  "creators": [
+    {
+      "name": "{{姓, 名}}",
+      "affiliation": "{{单位}}",
+      "orcid": "{{0000-0000-0000-0000}}"
+    }
+  ],
+  "upload_type": "dataset",
+  "access_right": "open",
+  "license": {
+    "id": "cc-by-4.0"
+  },
+  "keywords": [
+    "Zhuangzi",
+    "digital humanities",
+    "text attribution",
+    "SikuBERT",
+    "BGE-M3",
+    "Qwen3-Embedding",
+    "说剑"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "{{论文 DOI 或 URL}}",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    }
+  ],
+  "version": "0.1.0"
+}

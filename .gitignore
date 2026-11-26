@@ -1,0 +1,45 @@
+# 本仓库不忽略任何数据文件扩展名，避免数据被静默漏提交。
+# 仅排除系统临时文件、中间产物、缓存与凭证。详见 docs/PUBLISHING.md。
+
+# ---- 系统与编辑器 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# ---- 临时 / 中间产物（OCR、格式转换、缓存）----
+*.tmp
+*.bak
+*.log
+ocr_cache/
+cache/
+tmp/
+temp/
+.preflight-cache.json
+preflight-report.txt
+
+# ---- 凭证：绝不入库 ----
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.htpasswd
+credentials*
+*secret*
+# 说明：不含 *token* 等宽泛规则 —— 数字人文语料中 token_freq.csv 之类是正常数据文件。
+
+# ---- 说明 ----
+# MANIFEST.md 由 scripts/preflight.py 生成，是要入库的，不要加入本文件。
+# 单文件 >100 MB 无法直接 push，处理方式见 docs/PUBLISHING.md。

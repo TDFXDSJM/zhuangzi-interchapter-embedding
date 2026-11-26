@@ -1,0 +1,36 @@
+# Citation File Format 1.2.0 模板
+# {{ }} 为待填字段；发布前请替换全部占位符，并用 GitHub 的 "Cite this repository" 预览校验。
+# 顶层 type: dataset 为 CFF 1.2.0 支持的取值，若校验器报不兼容，改为 software 亦可。
+
+cff-version: 1.2.0
+message: "If you use this dataset, please cite both the dataset (Zenodo DOI) and the associated paper."
+type: dataset
+title: "《庄子》篇目嵌入距离数据集：SikuBERT、BGE-M3 与 Qwen3-Embedding"
+abstract: "《庄子》33 篇在四个文本嵌入模型（SikuBERT、BGE-M3、Qwen3-Embedding-0.6B/8B）下的平均余弦距离及排名，配套论文《说剑》篇的文本归属与《庄子》文献系统再考——基于SikuBERT的《庄子》篇目研究。"
+authors:
+  - family-names: "{{姓}}"
+    given-names: "{{名}}"
+    affiliation: "{{单位}}"
+    orcid: "https://orcid.org/{{0000-0000-0000-0000}}"
+version: 0.1.0
+date-released: "2026-11-26"
+license: "CC-BY-4.0"
+doi: "{{10.5281/zenodo.XXXXXXX}}"
+url: "https://github.com/TDFXDSJM/zhuangzi-interchapter-embedding"
+keywords:
+  - "Zhuangzi"
+  - "digital humanities"
+  - "text attribution"
+  - "SikuBERT"
+  - "BGE-M3"
+  - "Qwen3-Embedding"
+  - "说剑"
+# preferred-citation:  ← 论文待刊，期刊/年份/DOI 确认后取消注释并填写
+#   type: article
+#   title: "{{关联论文题目}}"
+#   authors:
+#     - family-names: "{{姓}}"
+#       given-names: "{{名}}"
+#   year: {{YYYY}}
+#   journal: "{{期刊名}}"
+#   doi: "{{论文 DOI，如已有}}"
