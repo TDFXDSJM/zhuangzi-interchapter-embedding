@@ -1,0 +1,19 @@
+{
+  "model": "bge_large_zh_v1.5",
+  "source_archive": "embeddings.zip",
+  "source_member": "bge_large_zh_v1.5/sentence.json",
+  "source_bytes": 148931300,
+  "n_sentences": 4226,
+  "dim": 1024,
+  "shape": [
+    4226,
+    1024
+  ],
+  "dtype": "<f4 (float32, little-endian)",
+  "row_order": "与 code/sentences.json 行序一致，逐条核对",
+  "text_check_mismatches": 0,
+  "lossless_float32": true,
+  "max_abs_error_on_samples": 0.0,
+  "sha256": "c106f003cdf99cd3f06c4e73820991fca3c1ad5b3f5f649aec8f0b9b7e178e18",
+  "note": "原始 sentence.json 超过 GitHub 100MB 单文件限制，未入库；可用 scripts/rebuild_sentence_json.py 重建供 code/robustness.py 使用"
+}
