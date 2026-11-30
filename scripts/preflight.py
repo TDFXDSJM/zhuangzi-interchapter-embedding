@@ -30,9 +30,13 @@ BIG_WARN = 50 * 1024 * 1024       # 建议阈值
 TEXT_SCAN_LIMIT = 2 * 1024 * 1024
 TEXT_SCAN_LINES = 200
 TEXT_EXT = {".txt", ".csv", ".tsv", ".md", ".json", ".xml", ".yml", ".yaml", ".py"}
-SKIP_DIR = {".git", "__pycache__", ".venv", "venv", "node_modules", ".idea", ".vscode"}
-# 脚本自身产物不入清单：MANIFEST.md 若被列出会自指，哈希随之无限变化
-SKIP_FILE = {".preflight-cache.json", "preflight-report.txt", "MANIFEST.md"}
+SKIP_DIR = {".git", "__pycache__", ".venv", "venv", "node_modules", ".idea", ".vscode", "incoming_v1"}
+# 脚本自身产物与 .gitignore 忽略的缓存不入清单：
+# MANIFEST.md 若被列出会自指，哈希随之无限变化；新增 ignored 缓存须同步此集合。
+SKIP_FILE = {
+    ".preflight-cache.json", "preflight-report.txt", "MANIFEST.md",
+    ".emb_convert_cache.json", ".v1_import_cache.json", "v1_import_report.txt",
+}
 
 # 强阻断：几乎不可能是正常数据文件
 SECRET_HARD = re.compile(
@@ -161,7 +165,9 @@ def main() -> int:
         md.append(f"| `{rel}` | {size} | `{ext}` | `{digest}` | {flags or '—'} |")
     if not rows:
         md.append("| _(空目录)_ | — | — | — | — |")
-    (out / "MANIFEST.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    # 以字节写并强制 LF：Windows 文本模式会把 \n 转成 CRLF，
+    # 使 MANIFEST 自身换行与仓库内其他文件不一致。
+    (out / "MANIFEST.md").write_bytes(("\n".join(md) + "\n").encode("utf-8"))
 
     rep = [
         "数据入库前体检报告",

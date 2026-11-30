@@ -1,18 +1,18 @@
 # 数据清单（由 scripts/preflight.py 自动生成，请勿手改）
 
-- 生成时间：2026-12-01T00:02:49+08:00
+- 生成时间：2026-12-01T00:36:18+08:00
 - 扫描根目录：`C:\Users\天隐龙泽\WorkBuddy\2026-11-21-13-46-17\dh-data-repo`
 - 文件数：92
 - 总体积：137.99 MB
 
 | 相对路径 | 大小 (字节) | 类型 | SHA-256 | 标记 |
 |---|---:|---|---|---|
-| `.emb_convert_cache.json` | 1065 | `.json` | `43ff6afd7b31d17ccb54a11980d658a1f82b4ae180b25fb63d227644f146f92b` | — |
+| `.gitattributes` | 363 | `(无扩展名)` | `e7f8d83c79368177e3436eef9af0c4425004e0403131f4021a8821be59e5fe95` | — |
 | `.gitignore` | 1105 | `(无扩展名)` | `c2e918424d2146085a27e42a14cf924bbdb3aa781d80ef0595136e90564a9178` | — |
 | `.zenodo.json` | 1341 | `.json` | `d565cae438e4af2972a29f573c69adf5c9bcf410e81394fd25d0ddaf4fdccdf0` | — |
-| `CITATION.cff` | 1719 | `.cff` | `c4db9574abc361e9e6539040c47f0ef0f3d079f81faae4ac3e7adcffc06fda5f` | — |
+| `CITATION.cff` | 1682 | `.cff` | `1a00d874990d6b31f60bb55ba04fd7ba8ea05bc308e61ce6f5d652b939a52346` | — |
 | `LICENSE` | 18657 | `(无扩展名)` | `9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411` | — |
-| `README.md` | 8706 | `.md` | `cad0bbb7ca4cd1fde7e40f835f58e243a2f319594be15f3ee98831c8f9d80746` | — |
+| `README.md` | 8591 | `.md` | `308ff0f64660175fb69c607be7505e0648a633cd4d19a46d974baa170bb3b8e1` | — |
 | `code/README.md` | 3115 | `.md` | `f6f2154cfbe3cd9d7cf52c0a559dcb0b5dfade6313fa21cb9a01dddec56e0a25` | — |
 | `code/analyze.py` | 18623 | `.py` | `670b0b4caf23315393cc866e7dcd0a6fc786d49a882df93b4e67a3e754485237` | — |
 | `code/chapters.json` | 245580 | `.json` | `32df686ac91a2c85f56ebe12ed7fb44d5e371e3d0ac75d3d28c0b8c3d09f3fa8` | — |
@@ -22,20 +22,20 @@
 | `code/sentences.json` | 851593 | `.json` | `66743751b4cc1f6dbf99c7d2e0372318d594b73b54797555bb759fc19fa639d5` | — |
 | `code/vectorize.py` | 10846 | `.py` | `66f57527504a830dd052b2f10ede145845a426a72a9d90e357b0c7d80562ebe2` | 疑似个人信息：电子邮箱×1 |
 | `code/zhuangzi.txt` | 241854 | `.txt` | `d59f8af664d0e167ae4951c47437c3d63e2449c70ff1c316824281c6751757f1` | — |
-| `data/embeddings/Qwen3_Embedding_0.6B/meta.json` | 702 | `.json` | `c603cd1839838a3cd51ded07837725e9c519cfa2e0134c4a360ff521c1f3deb8` | — |
+| `data/embeddings/Qwen3_Embedding_0.6B/meta.json` | 683 | `.json` | `1f8fce76843f70c2c5f7b388e735995b2b2facd9a40c1cae04fbee16b2c3dbad` | — |
 | `data/embeddings/Qwen3_Embedding_0.6B/sentence_vectors.npy` | 17309776 | `.npy` | `81c19d704e0bf90d40385d15699b1484806ac4d76d7cbf3583d196e5c7d42355` | — |
-| `data/embeddings/Qwen3_Embedding_8B/meta.json` | 698 | `.json` | `5e941ec69b6a4517f03704388e0492fd9e442aa40c851975263f963efb89a89b` | — |
+| `data/embeddings/Qwen3_Embedding_8B/meta.json` | 679 | `.json` | `bb468c4271473c2931e02d981626cad2dccea23fd054b754f901c2d55797209a` | — |
 | `data/embeddings/Qwen3_Embedding_8B/sentence_vectors.npy` | 69238864 | `.npy` | `5719cb918f9c7f4236a3215d725d45d6ae72b20c2d48a77be15808eff2bfb667` | 超过 50MB 建议阈值 |
-| `data/embeddings/bge_large_zh_v1.5/meta.json` | 696 | `.json` | `dbae213b092e50b11c09c7284b519eccbeacc8f7c582c4fa55204f2914d474cb` | — |
+| `data/embeddings/bge_large_zh_v1.5/meta.json` | 677 | `.json` | `5233909e841006ec5a68a0eb08121a76d9944427b85f2ccd3bdaa8290d6b5a19` | — |
 | `data/embeddings/bge_large_zh_v1.5/sentence_vectors.npy` | 17309776 | `.npy` | `c106f003cdf99cd3f06c4e73820991fca3c1ad5b3f5f649aec8f0b9b7e178e18` | — |
-| `data/embeddings/bge_m3/meta.json` | 674 | `.json` | `710304f49f68860046067423193245b293f73d0ad18f9d87302eb856f100081d` | — |
+| `data/embeddings/bge_m3/meta.json` | 655 | `.json` | `8dd2da05a21d2d9527ede6e1b99513a9a470b46963b87bb1b2d861d122a1f205` | — |
 | `data/embeddings/bge_m3/sentence_vectors.npy` | 17309776 | `.npy` | `be18827f6371a5fa0f6fdca3b3463301663e1a11c67ae44c829beec9cf258d51` | — |
-| `data/embeddings/sikubert/meta.json` | 676 | `.json` | `8d0bedc12c504dce9143bb2929883af5c1719226d11ae0989e2e0c29e947ddf3` | — |
+| `data/embeddings/sikubert/meta.json` | 657 | `.json` | `7c9193723d2d81e58a8628e284803a3e0d8209ad022f6048f693df99a5355cf7` | — |
 | `data/embeddings/sikubert/sentence_vectors.npy` | 12982352 | `.npy` | `095c3a00d9bdd040f3356e35c2229c4aeda6b519320d77ec6973f013d855a3a3` | — |
-| `docs/DATA_DICTIONARY.md` | 10153 | `.md` | `792fa4e51846213fb29c6d43fd61ea65d22292374e1b291317f8ce91adea6f8d` | — |
+| `docs/DATA_DICTIONARY.md` | 10520 | `.md` | `ca81752b619b3e818be21969320d5f94a2c5e1336a72774e017d37f168d8aceb` | — |
 | `docs/EMBEDDINGS.md` | 4241 | `.md` | `ee50d1a8011586e6baa8d49aaef1db1b47e249b494a84944eeb4ed7b42f05bd7` | — |
-| `docs/EMBEDDING_CONVERSION_REPORT.md` | 1241 | `.md` | `a4004944f1ca79c60f7575fac15448e66868f75a08206a7c152ccea37c258a3b` | — |
-| `docs/PUBLISHING.md` | 7647 | `.md` | `a1e4bfd4d353cbfd60893717fd287f6eb36fd3fa4bf681f9bcff80382817f158` | — |
+| `docs/EMBEDDING_CONVERSION_REPORT.md` | 1223 | `.md` | `f9feec7dcb20b5d2a8e5ac96f9c3aad83e29bdabfd036cd01d755922dbbeba0a` | — |
+| `docs/PUBLISHING.md` | 8066 | `.md` | `e09734f3d7684245afffea60c99e9dd46a13dfec432842ca8071010d38a910be` | — |
 | `docs/V1_HANDOFF.md` | 4861 | `.md` | `153ab49d21f84132710d47fa5784bcc6404e02fb4ce81ad04950f74ea598a283` | — |
 | `figures/README.md` | 2999 | `.md` | `e16fd1c68ee31e66596a12f39aa2a8d542040c89b9c900d2b4384dd1a53bdde4` | — |
 | `figures/avg_distance_full_table.csv` | 3494 | `.csv` | `16ad4563815501bb114da6c6206a8b87010a2f9fce4f9830f91fa79357d02cd1` | — |
@@ -70,7 +70,7 @@
 | `results/sikubert/heatmap_sikubert_weighted_mean.pdf` | 85269 | `.pdf` | `d790ba208cb9eb1cd8ece03ccee981fcd906b23884640d1cad9e3d31d66123e7` | — |
 | `results/sikubert/tsne_sikubert_weighted_mean.pdf` | 79190 | `.pdf` | `aaa2e60bc1ed99a0d3292a9df4a691782010532722e7d66e16b66cf030120fc2` | — |
 | `scripts/convert_embeddings.py` | 9805 | `.py` | `cfc77a5c4686504aa30802e931b9c78c4a3e54306c9aa12c4042a7b0aad53cca` | — |
-| `scripts/preflight.py` | 7992 | `.py` | `7522e519667866440abbff045d1f37b7ba680c882a8fcbbfb7da80297d22ec10` | — |
+| `scripts/preflight.py` | 8319 | `.py` | `f15ad25bddcf5814f108f0b0b51110c5a72463a24c6b31bba524edfd3a2096a8` | — |
 | `scripts/prepare_v1.py` | 7578 | `.py` | `80b3e1491d434cc82af7afe161534120cca419447bfdc37a5089d0e2c076874d` | — |
 | `scripts/rebuild_sentence_json.py` | 2997 | `.py` | `c15beb0b8873d89a2efde8e8f39721ab733cc97b42b57574cc3b786d99727b57` | — |
 | `supplementary/README.md` | 7158 | `.md` | `90364f03a8b09438524fac776177b7d756f030fed4889c514ebf4d613fbe8680` | — |

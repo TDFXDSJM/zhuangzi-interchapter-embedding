@@ -1,0 +1,10 @@
+# 统一换行：工作副本、Git blob 与 MANIFEST.md 中的 SHA-256 三者一致。
+# 不加此文件，Windows 下 core.autocrlf 会把工作副本转成 CRLF，
+# 导致 MANIFEST 记录的哈希与 raw.githubusercontent.com 上的内容不符。
+* text=auto eol=lf
+
+# 二进制文件不参与换行转换
+*.npy binary
+*.png binary
+*.pdf binary
+*.zip binary
