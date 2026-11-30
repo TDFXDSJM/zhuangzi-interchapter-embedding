@@ -1,0 +1,19 @@
+{
+  "model": "sikubert",
+  "source_archive": "embeddings.zip",
+  "source_member": "sikubert/sentence.json",
+  "source_bytes": 112164400,
+  "n_sentences": 4226,
+  "dim": 768,
+  "shape": [
+    4226,
+    768
+  ],
+  "dtype": "<f4 (float32, little-endian)",
+  "row_order": "与 code/sentences.json 行序一致，逐条核对",
+  "text_check_mismatches": 0,
+  "lossless_float32": true,
+  "max_abs_error_on_samples": 0.0,
+  "sha256": "095c3a00d9bdd040f3356e35c2229c4aeda6b519320d77ec6973f013d855a3a3",
+  "note": "原始 sentence.json 超过 GitHub 100MB 单文件限制，未入库；可用 scripts/rebuild_sentence_json.py 重建供 code/robustness.py 使用"
+}
