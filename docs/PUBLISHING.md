@@ -1,78 +1,94 @@
 # 发布流程备忘
 
-> 状态（2026-11-26 16:27）：**v0.1.0 已上线** — `https://github.com/TDFXDSJM/zhuangzi-interchapter-embedding`
-> （public、默认分支 `main`、50 文件、tag `v0.1.0`；远端 PNG 与本地 SHA-256 比对一致）。
-> 论文已待刊、按编辑部要求做最后修改；许可 CC BY 4.0。
-> **v1.0.0 准备中**：十二月初补论文信息与 embedding 数据，交接见 `docs/V1_HANDOFF.md`。
+> 状态（2026-11-30）：**v0.2.0 已上线** — `https://github.com/TDFXDSJM/zhuangzi-interchapter-embedding`
+> （public、默认分支 `main`、tag `v0.1.0` 与 `v0.2.0`）。
+> v0.2.0 新增五模型句向量（127.94 MB）与 S01–S15 附表、稳健性检验脚本；
+> 推送后按 SHA-256 抽查远端二进制。论文已待刊、按编辑部要求做最后修改；许可 CC BY 4.0。
+> **v1.0.0 待论文定稿**：统一题名、期刊 / 年份 / DOI、Zenodo 归档，交接见 `docs/V1_HANDOFF.md`。
 
 ## 论文注释里的地址
 
 | 形式 | 地址 | 状态 | 适合 |
 |---|---|---|---|
 | **GitHub 仓库 URL** | `https://github.com/TDFXDSJM/zhuangzi-interchapter-embedding` | 已可用 | 数据可用性声明，今天就能填 |
-| **冻结版本** | `https://github.com/TDFXDSJM/zhuangzi-interchapter-embedding/tree/v0.1.0` | 已可用 | 学术引用更稳，内容固定 |
+| **冻结版本 v0.2.0** | `https://github.com/TDFXDSJM/zhuangzi-interchapter-embedding/tree/v0.2.0` | 已可用 | 学术引用更稳，含本批全部数据 |
+| 冻结版本 v0.1.0 | `https://github.com/TDFXDSJM/zhuangzi-interchapter-embedding/tree/v0.1.0` | 已可用 | 上一版，不含 embedding 与附表 |
 | **Zenodo DOI** | `https://doi.org/10.5281/zenodo.XXXXXXX` | 待 `v1.0.0` 归档 | 期刊常要求的持久化标识、长期保存 |
 
-**建议**：编辑部若没指定 DOI，先填 GitHub 仓库 URL；若要 DOI，用 GitHub 账号登录 Zenodo 授权该仓库 → 创建 release → 得到 DOI 回填注释。Zenodo 一旦发布即生成永久 DOI、记录不可删，只能出新版本修订，所以建议与 `v1.0.0` 一起做，只留一个正式 DOI。
+**建议**：编辑部若没指定 DOI，先填 GitHub 仓库 URL 或 `tree/v0.2.0`；若要 DOI，用 GitHub 账号登录 Zenodo 授权该仓库 → 创建 release → 得到 DOI 回填注释。Zenodo 一旦发布即生成永久 DOI、记录不可删，只能出新版本修订，所以建议与 `v1.0.0` 一起做，只留一个正式 DOI。
 
 ## 版本
 
 | 版本 | 内容 | 时机 |
 |---|---|---|
 | `v0.1.0` | `figures/`（5 PNG + 1 CSV）、`code/`（3 脚本 + 白文语料 + 3 切分 JSON + requirements）、`results/`（4×(1 JSON + 5 PDF)） | 已发布 2026-11-26 |
-| `v1.0.0` | 论文定稿信息（期刊 / 年份 / DOI）、**完整 embedding 数据**、语料底本来源、模型权重版本标识、精简依赖、PNG 绘图脚本 | 十二月初 |
+| `v0.2.0` | `data/embeddings/`（5 模型 `.npy` + `meta.json`，127.94 MB）、`supplementary/`（S01–S15 共 24 CSV + `robustness.py` + README）、`docs/EMBEDDINGS.md` 与转换报告、两个转换/重建脚本 | 已发布 2026-11-30 |
+| `v1.0.0` | 定稿论文信息（题名统一、作者 / 期刊 / 年份 / DOI）、Zenodo 归档与正式 DOI、精简依赖、PNG 绘图脚本 | 论文定稿后 |
 
-- `v0.1.0` 已推 GitHub 并打 tag；**Zenodo 归档随 `v1.0.0` 一起做**，正式 DOI 只留一个。
+- **为什么不是 `v1.0.0`**：原定 `v1.0.0` 需含论文定稿信息，而本批只到数据与补充材料，期刊 / 年份 / DOI 与题名均未定，故先发 `v0.2.0`，把 `v1.0.0` 留给正式定稿。
+- `v0.1.0` / `v0.2.0` 已推 GitHub 并打 tag；**Zenodo 归档随 `v1.0.0` 一起做**，正式 DOI 只留一个。
 
-## v1.0.0 交接（十二月初）
+## v1.0.0 交接（论文定稿后）
 
 完整清单见 [`docs/V1_HANDOFF.md`](V1_HANDOFF.md)。要点：
 
-- 你只需：把论文与 embedding 文件放到 `incoming_v1/`（或直接给我）＋ 给一次性 PAT（勾 `repo`、7 天过期、用完撤销）。
-- 我执行：`scripts/prepare_v1.py --dry-run` → 人工确认 → 实跑复制 → 写 `docs/EMBEDDINGS.md` 与更新字典 → 回填元数据 → `preflight.py` → commit → push → 打 `v1.0.0` tag → 抽查远端。
-- 脚本按 `size + mtime + SHA-256` 缓存，可断点续跑；只落盘与出报告，**不 commit、不 push**。
-- 上一个 PAT 已建议撤销；GitHub connector 只能读、文件接口不收二进制，故推送仍需临时 PAT。若想以后免 token，可配置 SSH deploy key（见交接清单）。
+- 数据部分已提前完成，不再需要走 `incoming_v1/` 导入批次。
+- 你只需：给定稿论文信息（题名、作者 / 单位 / ORCID、期刊、年份、DOI）＋ 给一次性 PAT（勾 `repo`、7 天过期、用完撤销）；若要 Zenodo DOI，另在网页端授权。
+- 我执行：统一回填元数据 → 可选补 `paper/` → `preflight.py` → commit → push → 打 `v1.0.0` tag → Zenodo 归档 → DOI 回填 → 抽查远端。
+- `scripts/prepare_v1.py` 保留为通用批次导入工具（分类、体积检查、断点续跑），只落盘与出报告，**不 commit、不 push**。
 
-**两个必须先确认的点**：
+**仍须先确认的点**：
 
-1. **论文全文 PDF 不默认公开** —— 待刊论文版权通常已转出版社，多数期刊对见刊前公开全文、自存档版本与禁运期有规定。默认只放论文的引用信息与数据可用性声明链接；脚本默认把论文类文件标为「待确认、不复制」。
-2. **embedding 体积与格式** —— GitHub 单文件硬限 100 MB、仓库建议 < 1 GB。优先 `.npy` / `.npz` / `.parquet` / `.safetensors`，**不要用 JSON 存大矩阵**（膨胀 3–5 倍）。超限按模型/篇分片或改存 Zenodo。须一并给出模型版本、维度、是否 L2 归一化、句/段/篇层级及与 `code/sentences.json` 的行序对应。
+1. **论文全文 PDF 不默认公开** —— 待刊论文版权通常已转出版社，多数期刊对见刊前公开全文、自存档版本与禁运期有规定。默认只放论文的引用信息与数据可用性声明链接；`prepare_v1.py` 默认把论文类文件标为「待确认、不复制」，需 `--include-paper` 才纳入。
+2. **定稿题名** —— README / `CITATION.cff` / `.zenodo.json` 用《说剑》篇的文本归属与《庄子》文献系统再考——基于SikuBERT的《庄子》篇目研究；`supplementary/README.md` 用《〈庄子〉篇际关系再考——基于多嵌入模型的篇章向量综合研究》。疑为审稿后改题，须作者拍板后统一三处并填 `preferred-citation`。
+
+**已解决（v0.2.0）**：embedding 体积与格式 —— 原始五个 `sentence.json` 合计约 1.01 GB、单文件 112–520 MB，全部超过 GitHub 100 MB 硬限；已流式转为 NPY 1.0 / float32，合计 127.94 MB，最大单文件 69,238,864 字节。行序与 `code/sentences.json` 逐条核对（不一致 0），维度、归一化、模型标识与复现方式见 `docs/EMBEDDINGS.md`。
 
 ## 许可
 
 已定 **CC BY 4.0**（自由复用、须署名）。全文取自
 `https://creativecommons.org/licenses/by/4.0/legalcode.txt`（官方纯文本，18 657 字节），已写入 `LICENSE`；
-`CITATION.cff` 的 `license` 与 `.zenodo.json` 的 `license.id` 已同步为 `CC-BY-4.0` / `cc-by-4.0`。
-若要改 **CC0 1.0**，说一声，我换全文并同步三个位置。代码若需单独许可，可另加 MIT。
+`CITATION.cff` 的 `license` 与 `.zenodo.json` 的 `license.id` 已同步为 `CC-BY-4.0` / `cc-by-4.0`；
+`supplementary/README.md` 亦标注 CC BY 4.0。若要改 **CC0 1.0**，说一声，我换全文并同步三处。代码若需单独许可，可另加 MIT。
 
 ## 署名与个人信息
 
 - 论文已待刊，`code/*.py` 里的 `# @Author : Qing` 保留。
-- `code/vectorize.py:5` 的个人邮箱注释**已随 `v0.1.0` 公开、不可撤回**；如需移除，须出新版本（例如 `v0.1.1`）并说明。
-- `results/` 的 20 张 PDF 元数据只有 Matplotlib 的 Creator / Producer，无署名；`wsl.docx`（WSL 速记，含本地用户名线索）未纳入；源目录为只读复制，未改动、未删除任何文件。
+- `code/vectorize.py:5` 的个人邮箱注释**已随 `v0.1.0` 公开、不可撤回**；如需移除，须出新版本并说明。
+- `results/` 的 20 张 PDF 元数据只有 Matplotlib 的 Creator / Producer，无署名；`wsl.docx`（含本地用户名线索）未纳入；源目录为只读复制，未改动、未删除任何文件。
+- `supplementary/` 的 CSV 中文文件名在解压时按 `cp437 → utf-8` 修复（源 zip 未设 UTF-8 flag），未改动内容。
 - **不要把 token 写进仓库或任何文档**；推送后已从本地 remote 清除凭据。
 
 ## 复现障碍（v1.0.0 补）
 
-`/nfs/pretrains/...` 硬编码服务器模型路径、`requirements.txt` 为含 CUDA 的全量 `pip freeze`、语料底本未标注、`figures/` PNG 绘图脚本暂缺（`plot.py` 输出 16:9 横向 PDF）、模型权重版本标识未记录。详见 `code/README.md`。
+已由 `supplementary/README.md` 补齐：语料底本、句子切分规则、四模型权重标识与调用参数、正文方案与附表定义。
+仍待补：`/nfs/pretrains/...` 硬编码服务器模型路径改为可配置、`requirements.txt` 为含 CUDA 的全量 `pip freeze`（非最小依赖）、
+`figures/` 竖版 PNG 绘图脚本暂缺（`plot.py` 输出 16:9 横向 PDF）、`bge_large_zh_v1.5` 的用途与权重标识。详见 `code/README.md`。
 
 ## 入库前体检
 
 ```bash
 python scripts/preflight.py --root . --out .
-python scripts/prepare_v1.py --src ../incoming_v1 --dest . --dry-run   # v1 批次
+python scripts/convert_embeddings.py --zip <embeddings.zip>      # 生成 data/embeddings/（已跑）
+python scripts/rebuild_sentence_json.py --model sikubert --out /tmp/emb/sikubert/sentence.json  # 本地复现用
+python scripts/prepare_v1.py --src ../incoming_v1 --dest . --dry-run   # 通用批次导入
 ```
 
-`preflight.py` 产出 `MANIFEST.md`（含 SHA-256，入库）、`preflight-report.txt` 与 `.preflight-cache.json`（后两者已忽略）；`prepare_v1.py` 产出 `docs/V1_IMPORT_REPORT.md`（入库）与缓存。当前 `v0.1.0` 为 0 阻断项。
+`preflight.py` 产出 `MANIFEST.md`（含 SHA-256，入库）、`preflight-report.txt` 与 `.preflight-cache.json`（后两者已忽略）；
+`convert_embeddings.py` 产出 `.emb_convert_cache.json`（已忽略）与 `docs/EMBEDDING_CONVERSION_REPORT.md`；
+`prepare_v1.py` 产出 `docs/V1_IMPORT_REPORT.md`（入库）与缓存。
 
 ## 不可逆节点
 
 | 动作 | 为什么不可逆 | 前置核对 |
 |---|---|---|
-| push 到 **public** 仓库 | 公开即被爬虫 / 镜像 / 存档抓取，撤回不等于没公开过 | `MANIFEST.md` + README 草稿 |
+| push 到 **public** 仓库 | 公开即被爬虫 / 镜像 / 存档抓取，撤回不等于没公开过 | `MANIFEST.md` + README |
 | GitHub release / tag | 触发 Zenodo 归档 | tag 内容须与论文版本一致 |
-| **Zenodo 发布** | 生成永久 DOI，记录不可删除，只能出新版本 | 署名、许可、DOI 回填位 |
+| **Zenodo 发布** | 生成永久 DOI，记录不可删除，只能出新版本 | 署名、许可、题名、DOI 回填位 |
 
 ## 体积限制
 
-GitHub 单文件硬上限 **100 MB**，仓库总量建议 < 1 GB。`v0.1.0` 为 9.85 MB；最大单文件 `results/Qwen3_Embedding_8B/analysis_chapter_weighted_mean.json`（约 3 MB）。`v1.0.0` 的 embedding 若超限，按上节策略分片或改存 Zenodo。
+GitHub 单文件硬上限 **100 MB**，仓库总量建议 < 1 GB。
+`v0.1.0` 为 9.85 MB；`v0.2.0` 新增 127.94 MB，累计约 138 MB。
+当前最大单文件为 `data/embeddings/Qwen3_Embedding_8B/sentence_vectors.npy`（69,238,864 字节）。
+原始 `sentence.json` 未入库，本地重建产物已由 `.gitignore` 排除。

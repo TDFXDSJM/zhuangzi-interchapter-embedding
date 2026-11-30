@@ -1,17 +1,18 @@
 # 数据清单（由 scripts/preflight.py 自动生成，请勿手改）
 
-- 生成时间：2026-11-26T16:32:12+08:00
+- 生成时间：2026-12-01T00:02:49+08:00
 - 扫描根目录：`C:\Users\天隐龙泽\WorkBuddy\2026-11-21-13-46-17\dh-data-repo`
-- 文件数：51
-- 总体积：9.88 MB
+- 文件数：92
+- 总体积：137.99 MB
 
 | 相对路径 | 大小 (字节) | 类型 | SHA-256 | 标记 |
 |---|---:|---|---|---|
-| `.gitignore` | 961 | `(无扩展名)` | `724f2c3b35adfae2a9a6a0205b152a7a93dd3ea87f61d3b395ae96f0ae47c5dc` | — |
-| `.zenodo.json` | 1226 | `.json` | `d6fed4a895155635598d69f98b6b471e43165571b1965c8e039e36adb7989bcd` | — |
-| `CITATION.cff` | 1551 | `.cff` | `94e11276286b8304aa7e4d801cbf723f6c64214e82c30d68917db3156a7bd39e` | — |
+| `.emb_convert_cache.json` | 1065 | `.json` | `43ff6afd7b31d17ccb54a11980d658a1f82b4ae180b25fb63d227644f146f92b` | — |
+| `.gitignore` | 1105 | `(无扩展名)` | `c2e918424d2146085a27e42a14cf924bbdb3aa781d80ef0595136e90564a9178` | — |
+| `.zenodo.json` | 1341 | `.json` | `d565cae438e4af2972a29f573c69adf5c9bcf410e81394fd25d0ddaf4fdccdf0` | — |
+| `CITATION.cff` | 1719 | `.cff` | `c4db9574abc361e9e6539040c47f0ef0f3d079f81faae4ac3e7adcffc06fda5f` | — |
 | `LICENSE` | 18657 | `(无扩展名)` | `9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411` | — |
-| `README.md` | 6196 | `.md` | `42b40ad10f2120b53e88287cd0254ea7811ba4746a79abff7022c56396750132` | — |
+| `README.md` | 8706 | `.md` | `cad0bbb7ca4cd1fde7e40f835f58e243a2f319594be15f3ee98831c8f9d80746` | — |
 | `code/README.md` | 3115 | `.md` | `f6f2154cfbe3cd9d7cf52c0a559dcb0b5dfade6313fa21cb9a01dddec56e0a25` | — |
 | `code/analyze.py` | 18623 | `.py` | `670b0b4caf23315393cc866e7dcd0a6fc786d49a882df93b4e67a3e754485237` | — |
 | `code/chapters.json` | 245580 | `.json` | `32df686ac91a2c85f56ebe12ed7fb44d5e371e3d0ac75d3d28c0b8c3d09f3fa8` | — |
@@ -21,9 +22,21 @@
 | `code/sentences.json` | 851593 | `.json` | `66743751b4cc1f6dbf99c7d2e0372318d594b73b54797555bb759fc19fa639d5` | — |
 | `code/vectorize.py` | 10846 | `.py` | `66f57527504a830dd052b2f10ede145845a426a72a9d90e357b0c7d80562ebe2` | 疑似个人信息：电子邮箱×1 |
 | `code/zhuangzi.txt` | 241854 | `.txt` | `d59f8af664d0e167ae4951c47437c3d63e2449c70ff1c316824281c6751757f1` | — |
-| `docs/DATA_DICTIONARY.md` | 5437 | `.md` | `5c3a1ec6d7dbf22f73bb1a037d3f0c9ad6457fc868c7f36326ca99d0dd6373e6` | — |
-| `docs/PUBLISHING.md` | 5796 | `.md` | `2922907c3f80545d28dd50a8451fd68841068d6df70bb7e3c6903fb994aa055c` | — |
-| `docs/V1_HANDOFF.md` | 4085 | `.md` | `c9d6d7b352229415bd98da98743214d52f16e75e98d943e9506a4d38cf3cdbd0` | — |
+| `data/embeddings/Qwen3_Embedding_0.6B/meta.json` | 702 | `.json` | `c603cd1839838a3cd51ded07837725e9c519cfa2e0134c4a360ff521c1f3deb8` | — |
+| `data/embeddings/Qwen3_Embedding_0.6B/sentence_vectors.npy` | 17309776 | `.npy` | `81c19d704e0bf90d40385d15699b1484806ac4d76d7cbf3583d196e5c7d42355` | — |
+| `data/embeddings/Qwen3_Embedding_8B/meta.json` | 698 | `.json` | `5e941ec69b6a4517f03704388e0492fd9e442aa40c851975263f963efb89a89b` | — |
+| `data/embeddings/Qwen3_Embedding_8B/sentence_vectors.npy` | 69238864 | `.npy` | `5719cb918f9c7f4236a3215d725d45d6ae72b20c2d48a77be15808eff2bfb667` | 超过 50MB 建议阈值 |
+| `data/embeddings/bge_large_zh_v1.5/meta.json` | 696 | `.json` | `dbae213b092e50b11c09c7284b519eccbeacc8f7c582c4fa55204f2914d474cb` | — |
+| `data/embeddings/bge_large_zh_v1.5/sentence_vectors.npy` | 17309776 | `.npy` | `c106f003cdf99cd3f06c4e73820991fca3c1ad5b3f5f649aec8f0b9b7e178e18` | — |
+| `data/embeddings/bge_m3/meta.json` | 674 | `.json` | `710304f49f68860046067423193245b293f73d0ad18f9d87302eb856f100081d` | — |
+| `data/embeddings/bge_m3/sentence_vectors.npy` | 17309776 | `.npy` | `be18827f6371a5fa0f6fdca3b3463301663e1a11c67ae44c829beec9cf258d51` | — |
+| `data/embeddings/sikubert/meta.json` | 676 | `.json` | `8d0bedc12c504dce9143bb2929883af5c1719226d11ae0989e2e0c29e947ddf3` | — |
+| `data/embeddings/sikubert/sentence_vectors.npy` | 12982352 | `.npy` | `095c3a00d9bdd040f3356e35c2229c4aeda6b519320d77ec6973f013d855a3a3` | — |
+| `docs/DATA_DICTIONARY.md` | 10153 | `.md` | `792fa4e51846213fb29c6d43fd61ea65d22292374e1b291317f8ce91adea6f8d` | — |
+| `docs/EMBEDDINGS.md` | 4241 | `.md` | `ee50d1a8011586e6baa8d49aaef1db1b47e249b494a84944eeb4ed7b42f05bd7` | — |
+| `docs/EMBEDDING_CONVERSION_REPORT.md` | 1241 | `.md` | `a4004944f1ca79c60f7575fac15448e66868f75a08206a7c152ccea37c258a3b` | — |
+| `docs/PUBLISHING.md` | 7647 | `.md` | `a1e4bfd4d353cbfd60893717fd287f6eb36fd3fa4bf681f9bcff80382817f158` | — |
+| `docs/V1_HANDOFF.md` | 4861 | `.md` | `153ab49d21f84132710d47fa5784bcc6404e02fb4ce81ad04950f74ea598a283` | — |
 | `figures/README.md` | 2999 | `.md` | `e16fd1c68ee31e66596a12f39aa2a8d542040c89b9c900d2b4384dd1a53bdde4` | — |
 | `figures/avg_distance_full_table.csv` | 3494 | `.csv` | `16ad4563815501bb114da6c6206a8b87010a2f9fce4f9830f91fa79357d02cd1` | — |
 | `figures/fig_mean_distance_bge_m3.png` | 312667 | `.png` | `e6d162ffbe674bde477021ce801cbe9205fc30e2ae4d217fbcd9e5615e02731b` | — |
@@ -56,5 +69,33 @@
 | `results/sikubert/dendrogram_sikubert_weighted_mean_ward.pdf` | 76339 | `.pdf` | `2d40e91780231c70860bde531e35dc256dcc8266f3ce93c9316d2aa3285b4426` | — |
 | `results/sikubert/heatmap_sikubert_weighted_mean.pdf` | 85269 | `.pdf` | `d790ba208cb9eb1cd8ece03ccee981fcd906b23884640d1cad9e3d31d66123e7` | — |
 | `results/sikubert/tsne_sikubert_weighted_mean.pdf` | 79190 | `.pdf` | `aaa2e60bc1ed99a0d3292a9df4a691782010532722e7d66e16b66cf030120fc2` | — |
+| `scripts/convert_embeddings.py` | 9805 | `.py` | `cfc77a5c4686504aa30802e931b9c78c4a3e54306c9aa12c4042a7b0aad53cca` | — |
 | `scripts/preflight.py` | 7992 | `.py` | `7522e519667866440abbff045d1f37b7ba680c882a8fcbbfb7da80297d22ec10` | — |
 | `scripts/prepare_v1.py` | 7578 | `.py` | `80b3e1491d434cc82af7afe161534120cca419447bfdc37a5089d0e2c076874d` | — |
+| `scripts/rebuild_sentence_json.py` | 2997 | `.py` | `c15beb0b8873d89a2efde8e8f39721ab733cc97b42b57574cc3b786d99727b57` | — |
+| `supplementary/README.md` | 7158 | `.md` | `90364f03a8b09438524fac776177b7d756f030fed4889c514ebf4d613fbe8680` | — |
+| `supplementary/code/robustness.py` | 20861 | `.py` | `111b7f291067f8914a723e9c80bab0c36115222033704e0fb0d64c1187e15ba1` | — |
+| `supplementary/tables/S01_各篇平均余弦距离.csv` | 2607 | `.csv` | `3794533c4d28944bb4941c9135c6e27e1e27cf1f10539c035e30746aa46e6541` | — |
+| `supplementary/tables/S02_IQR检验.csv` | 903 | `.csv` | `c90c937b261060bb8fc4951c59ec125782e7e5b7099c45c55f5649d186c2f8b4` | — |
+| `supplementary/tables/S03_跨模型Spearman相关.csv` | 307 | `.csv` | `6e47abe0d10779fde11c046d7c600ead60128cfce6312eda5e2217cfe4708604` | — |
+| `supplementary/tables/S04_距离矩阵_BGE-M3.csv` | 10064 | `.csv` | `5f888c3847eb43e6f1f7de356a1560a7cf0d2b7540d2c7407deef1e570e00ec5` | — |
+| `supplementary/tables/S04_距离矩阵_Qwen3-0.6B.csv` | 10038 | `.csv` | `5c1d34277a8ba6ac4f3de525c7efdebc1ec34b1b8c542faea195df4919dda43e` | — |
+| `supplementary/tables/S04_距离矩阵_Qwen3-8B.csv` | 10080 | `.csv` | `8422725d272495f1a542a9df58ca305dd91c28240fa6da0a516cfc754e73eb07` | — |
+| `supplementary/tables/S04_距离矩阵_SikuBERT.csv` | 10038 | `.csv` | `0523017406e857a0b88c4588b89b0c8cc8d2ea103201ce3c16b9c1a087e29551` | — |
+| `supplementary/tables/S05_聚类合并过程_BGE-M3.csv` | 1038 | `.csv` | `81b71cb38ab32840d6323598a882ba770c21085306e45728286b12989ece8ad6` | — |
+| `supplementary/tables/S05_聚类合并过程_Qwen3-0.6B.csv` | 1043 | `.csv` | `5eea37e082defe8dce490b57a6d0cb8942bece57a198fd484ac73f4e50dcf062` | — |
+| `supplementary/tables/S05_聚类合并过程_Qwen3-8B.csv` | 1040 | `.csv` | `3be0d9a64256dd84f67949bddad172680920b64170a726c8020e1fc0e6a0e814` | — |
+| `supplementary/tables/S05_聚类合并过程_SikuBERT.csv` | 1042 | `.csv` | `11c6b7b6935f32299d91870e9386bb08a930002ec0211b7ebff83dabe644bb1d` | — |
+| `supplementary/tables/S06_阈值敏感性.csv` | 7696 | `.csv` | `b38b0c8129925103fc4bffa722a792a28bf206154f4fa7f482dc4582b5f3daa5` | — |
+| `supplementary/tables/S07_链接方式与距离度量.csv` | 9656 | `.csv` | `54172d88b08ec9a977e6dce54f9a6b6e655847172a544db96251b4b120288d76` | — |
+| `supplementary/tables/S08_句子重采样稳定性.csv` | 1751 | `.csv` | `4489eb8ec861e8b0eb2d91cec10cf4175e13baaaeb019bc5ceb03ce8a0df3046` | — |
+| `supplementary/tables/S09_重采样同支频率_BGE-M3.csv` | 6724 | `.csv` | `1d1a1bd93f0265a7ebc3daf4ea11e7f4601fc271e3fa97c5138a43a3a3675816` | — |
+| `supplementary/tables/S09_重采样同支频率_Qwen3-0.6B.csv` | 6772 | `.csv` | `eecc897be5a22f2b2955e85d06730524ed813b8cef26445c2eae8bb1de51dad7` | — |
+| `supplementary/tables/S09_重采样同支频率_Qwen3-8B.csv` | 6716 | `.csv` | `693fab63012c82d16058f805b2f2623fdaddd4c376ed1a436b7c8e8c2f721204` | — |
+| `supplementary/tables/S09_重采样同支频率_SikuBERT.csv` | 6772 | `.csv` | `696b24cb02098e208057aff981c108665395d7697db28fe85e332541b63550ee` | — |
+| `supplementary/tables/S10_留一法.csv` | 5372 | `.csv` | `b280dcaeafaab5089cf7bac0558b640b291520b7c97db35f622904cf77f58404` | — |
+| `supplementary/tables/S11_篇幅控制.csv` | 764 | `.csv` | `1da6c846bd3dca6b4c511dd04ca90408189149019e6eb8115c6cb91f66a1df45` | — |
+| `supplementary/tables/S12_等量抽取后的平均距离排序.csv` | 4492 | `.csv` | `24bf33ac600f33f51f6d4acc6b0f2e4c45d357b04f217285cce503bb02e66c15` | — |
+| `supplementary/tables/S13_主题词与文体控制.csv` | 1151 | `.csv` | `10bf8d16b5caae0c0eda6038fd7ea1ce4696876337274c72f3c747e533193965` | — |
+| `supplementary/tables/S14_文本统计与截断.csv` | 336 | `.csv` | `b74ad6b4434bcb0760cbc0e849adc532637479983f351dbf1e77beb66b23024c` | — |
+| `supplementary/tables/S15_篇章向量合成方式.csv` | 9648 | `.csv` | `7a0c04aa5767a657b39b9bd10b6e88b104432e16e7ade83ebb60a418f8668f8c` | — |
