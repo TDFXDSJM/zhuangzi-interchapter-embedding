@@ -1,0 +1,19 @@
+{
+  "model": "Qwen3_Embedding_8B",
+  "source_archive": "embeddings.zip",
+  "source_member": "Qwen3_Embedding_8B/sentence.json",
+  "source_bytes": 520242164,
+  "n_sentences": 4226,
+  "dim": 4096,
+  "shape": [
+    4226,
+    4096
+  ],
+  "dtype": "<f4 (float32, little-endian)",
+  "row_order": "与 code/sentences.json 行序一致，逐条核对",
+  "text_check_mismatches": 0,
+  "lossless_float32": true,
+  "max_abs_error_on_samples": 0.0,
+  "sha256": "5719cb918f9c7f4236a3215d725d45d6ae72b20c2d48a77be15808eff2bfb667",
+  "note": "原始 sentence.json 超过 GitHub 100MB 单文件限制，未入库；可用 scripts/rebuild_sentence_json.py 重建供 code/robustness.py 使用"
+}
