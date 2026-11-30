@@ -1,7 +1,7 @@
 {
-  "_comment": "Zenodo 仓库级元数据：GitHub-Zenodo 联动启用后，创建 release 时自动预填 deposit 表单。{{ }} 为待填字段；DOI 由 Zenodo 生成，不要手填。",
+  "_comment": "Zenodo 仓库级元数据：GitHub-Zenodo 联动启用后，创建 release 时自动预填 deposit 表单。{{ }} 为待填字段；按作者要求，creators / related_identifiers 暂不填写；DOI 由 Zenodo 生成，不要手填。论文题名已确认为《〈庄子〉篇际关系再考——基于多嵌入模型的篇章向量综合研究》。",
   "title": "《庄子》篇目嵌入距离数据集：SikuBERT、BGE-M3 与 Qwen3-Embedding",
-  "description": "《庄子》33 篇在四个文本嵌入模型（SikuBERT、BGE-M3、Qwen3-Embedding-0.6B/8B）下的篇间平均余弦距离及排名；含五模型句级向量（NPY / float32）、分析代码、白文语料切分、加权平均结果矩阵、聚类与 t-SNE 数据及图表，以及 S01–S15 附表与稳健性检验脚本。配套论文《说剑》篇的文本归属与《庄子》文献系统再考——基于SikuBERT的《庄子》篇目研究。",
+  "description": "《庄子》33 篇在四个文本嵌入模型（SikuBERT、BGE-M3、Qwen3-Embedding-0.6B/8B）下的篇间平均余弦距离及排名；含四模型句级向量（NPY / float32）、分析代码、白文语料切分、加权平均结果矩阵、聚类与 t-SNE 数据及图表，以及 S01–S15 附表与稳健性检验脚本。配套论文《〈庄子〉篇际关系再考——基于多嵌入模型的篇章向量综合研究》。",
   "creators": [
     {
       "name": "{{姓, 名}}",

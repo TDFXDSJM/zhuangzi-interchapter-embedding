@@ -88,8 +88,8 @@ python supplementary/code/robustness.py --emb-dir /tmp/emb --out /tmp/supp_out \
 `--out` 即本目录 `tables/` 下 S01–S15 附表的生成位置。向量格式、行序与归一化方式见
 [`docs/EMBEDDINGS.md`](../docs/EMBEDDINGS.md)。
 
-> 注：`embeddings.zip` 另含第五个模型 `bge_large_zh_v1.5` 的句向量，
-> 但本脚本与 S01–S15 附表只使用上述四个模型；第五个模型的用途待作者确认。
+> 注：`embeddings.zip` 另含 `bge_large_zh_v1.5` 的句向量，经作者确认未用于本研究，
+> 已从仓库移除；本脚本与 S01–S15 附表只使用上述四个模型。
 
 ## 许可
 

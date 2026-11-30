@@ -132,7 +132,12 @@ def main() -> int:
             cache = {}
 
     z = zipfile.ZipFile(zpath)
-    members = [i for i in z.infolist() if i.filename.endswith("/sentence.json")]
+    # 作者确认 bge_large_zh_v1.5 未用于本研究，不纳入仓库（2026-12-01）；
+    # 加排除集合可保证将来重跑本脚本不会把它重新生成出来。
+    EXCLUDE_MODELS = {"bge_large_zh_v1.5"}
+    members = [i for i in z.infolist()
+               if i.filename.endswith("/sentence.json")
+               and i.filename.split("/")[0] not in EXCLUDE_MODELS]
     rows = []
 
     for info in members:

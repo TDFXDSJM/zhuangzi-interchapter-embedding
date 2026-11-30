@@ -1,18 +1,18 @@
 # 数据清单（由 scripts/preflight.py 自动生成，请勿手改）
 
-- 生成时间：2026-12-01T00:36:18+08:00
+- 生成时间：2026-12-01T01:34:59+08:00
 - 扫描根目录：`C:\Users\天隐龙泽\WorkBuddy\2026-11-21-13-46-17\dh-data-repo`
-- 文件数：92
-- 总体积：137.99 MB
+- 文件数：90
+- 总体积：121.48 MB
 
 | 相对路径 | 大小 (字节) | 类型 | SHA-256 | 标记 |
 |---|---:|---|---|---|
 | `.gitattributes` | 363 | `(无扩展名)` | `e7f8d83c79368177e3436eef9af0c4425004e0403131f4021a8821be59e5fe95` | — |
 | `.gitignore` | 1105 | `(无扩展名)` | `c2e918424d2146085a27e42a14cf924bbdb3aa781d80ef0595136e90564a9178` | — |
-| `.zenodo.json` | 1341 | `.json` | `d565cae438e4af2972a29f573c69adf5c9bcf410e81394fd25d0ddaf4fdccdf0` | — |
-| `CITATION.cff` | 1682 | `.cff` | `1a00d874990d6b31f60bb55ba04fd7ba8ea05bc308e61ce6f5d652b939a52346` | — |
+| `.zenodo.json` | 1502 | `.json` | `a760bc2807b5aa3b8ebe40a0fc0156c00c2627bfe23720f010c34a74bbbccbd9` | — |
+| `CITATION.cff` | 1787 | `.cff` | `cdf701dc27856249d5623c3c6cd3bedef72a84a55ea6baa76ea20f1f57760ac1` | — |
 | `LICENSE` | 18657 | `(无扩展名)` | `9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411` | — |
-| `README.md` | 8591 | `.md` | `308ff0f64660175fb69c607be7505e0648a633cd4d19a46d974baa170bb3b8e1` | — |
+| `README.md` | 8656 | `.md` | `7dd00e54a288fe990ad55cfb9294fcb63d227fed3d1f8ad2df3d70400148e14a` | — |
 | `code/README.md` | 3115 | `.md` | `f6f2154cfbe3cd9d7cf52c0a559dcb0b5dfade6313fa21cb9a01dddec56e0a25` | — |
 | `code/analyze.py` | 18623 | `.py` | `670b0b4caf23315393cc866e7dcd0a6fc786d49a882df93b4e67a3e754485237` | — |
 | `code/chapters.json` | 245580 | `.json` | `32df686ac91a2c85f56ebe12ed7fb44d5e371e3d0ac75d3d28c0b8c3d09f3fa8` | — |
@@ -26,18 +26,16 @@
 | `data/embeddings/Qwen3_Embedding_0.6B/sentence_vectors.npy` | 17309776 | `.npy` | `81c19d704e0bf90d40385d15699b1484806ac4d76d7cbf3583d196e5c7d42355` | — |
 | `data/embeddings/Qwen3_Embedding_8B/meta.json` | 679 | `.json` | `bb468c4271473c2931e02d981626cad2dccea23fd054b754f901c2d55797209a` | — |
 | `data/embeddings/Qwen3_Embedding_8B/sentence_vectors.npy` | 69238864 | `.npy` | `5719cb918f9c7f4236a3215d725d45d6ae72b20c2d48a77be15808eff2bfb667` | 超过 50MB 建议阈值 |
-| `data/embeddings/bge_large_zh_v1.5/meta.json` | 677 | `.json` | `5233909e841006ec5a68a0eb08121a76d9944427b85f2ccd3bdaa8290d6b5a19` | — |
-| `data/embeddings/bge_large_zh_v1.5/sentence_vectors.npy` | 17309776 | `.npy` | `c106f003cdf99cd3f06c4e73820991fca3c1ad5b3f5f649aec8f0b9b7e178e18` | — |
 | `data/embeddings/bge_m3/meta.json` | 655 | `.json` | `8dd2da05a21d2d9527ede6e1b99513a9a470b46963b87bb1b2d861d122a1f205` | — |
 | `data/embeddings/bge_m3/sentence_vectors.npy` | 17309776 | `.npy` | `be18827f6371a5fa0f6fdca3b3463301663e1a11c67ae44c829beec9cf258d51` | — |
 | `data/embeddings/sikubert/meta.json` | 657 | `.json` | `7c9193723d2d81e58a8628e284803a3e0d8209ad022f6048f693df99a5355cf7` | — |
 | `data/embeddings/sikubert/sentence_vectors.npy` | 12982352 | `.npy` | `095c3a00d9bdd040f3356e35c2229c4aeda6b519320d77ec6973f013d855a3a3` | — |
-| `docs/DATA_DICTIONARY.md` | 10520 | `.md` | `ca81752b619b3e818be21969320d5f94a2c5e1336a72774e017d37f168d8aceb` | — |
-| `docs/EMBEDDINGS.md` | 4241 | `.md` | `ee50d1a8011586e6baa8d49aaef1db1b47e249b494a84944eeb4ed7b42f05bd7` | — |
-| `docs/EMBEDDING_CONVERSION_REPORT.md` | 1223 | `.md` | `f9feec7dcb20b5d2a8e5ac96f9c3aad83e29bdabfd036cd01d755922dbbeba0a` | — |
-| `docs/PUBLISHING.md` | 8066 | `.md` | `e09734f3d7684245afffea60c99e9dd46a13dfec432842ca8071010d38a910be` | — |
-| `docs/V1_HANDOFF.md` | 4861 | `.md` | `153ab49d21f84132710d47fa5784bcc6404e02fb4ce81ad04950f74ea598a283` | — |
-| `figures/README.md` | 2999 | `.md` | `e16fd1c68ee31e66596a12f39aa2a8d542040c89b9c900d2b4384dd1a53bdde4` | — |
+| `docs/DATA_DICTIONARY.md` | 10801 | `.md` | `862154ba76e2014e1cebf81956fc75a8ec54f35ee62b7aaea66aef698ef7701a` | — |
+| `docs/EMBEDDINGS.md` | 4157 | `.md` | `cbc230d53d7ace93cc8bd010751440fd5ca567d5bed9a693635287d45975257f` | — |
+| `docs/EMBEDDING_CONVERSION_REPORT.md` | 1605 | `.md` | `d72fd6ec55b5f80fb6f852e3d7163bdd400f65f4edebd37a2f494f91d1650ea1` | — |
+| `docs/PUBLISHING.md` | 8419 | `.md` | `ad6b9ce9ea0a78b584a1175bde2e0610bedf8fffdab26bb2d75d410bca9e13ec` | — |
+| `docs/V1_HANDOFF.md` | 5162 | `.md` | `5a3828ff6349a880e926a7106ac8b09750ecf9484dae48d7f2cfb831a9aade08` | — |
+| `figures/README.md` | 2979 | `.md` | `affa1e824bf2258ea6c7bfbdac5025276dc1e8bafb8138439be1ee21176f4982` | — |
 | `figures/avg_distance_full_table.csv` | 3494 | `.csv` | `16ad4563815501bb114da6c6206a8b87010a2f9fce4f9830f91fa79357d02cd1` | — |
 | `figures/fig_mean_distance_bge_m3.png` | 312667 | `.png` | `e6d162ffbe674bde477021ce801cbe9205fc30e2ae4d217fbcd9e5615e02731b` | — |
 | `figures/fig_mean_distance_four_models_overview.png` | 536470 | `.png` | `89e894e1cfa0e4d7d8346cd48a0356f07cfc57d7b44f7447d180ae8a8334fbc2` | — |
@@ -69,11 +67,11 @@
 | `results/sikubert/dendrogram_sikubert_weighted_mean_ward.pdf` | 76339 | `.pdf` | `2d40e91780231c70860bde531e35dc256dcc8266f3ce93c9316d2aa3285b4426` | — |
 | `results/sikubert/heatmap_sikubert_weighted_mean.pdf` | 85269 | `.pdf` | `d790ba208cb9eb1cd8ece03ccee981fcd906b23884640d1cad9e3d31d66123e7` | — |
 | `results/sikubert/tsne_sikubert_weighted_mean.pdf` | 79190 | `.pdf` | `aaa2e60bc1ed99a0d3292a9df4a691782010532722e7d66e16b66cf030120fc2` | — |
-| `scripts/convert_embeddings.py` | 9805 | `.py` | `cfc77a5c4686504aa30802e931b9c78c4a3e54306c9aa12c4042a7b0aad53cca` | — |
+| `scripts/convert_embeddings.py` | 10107 | `.py` | `d77e6d19abc28323d2ab435bd3f7d77cb3f009a5496283f150ea8d3f8ecbc18a` | — |
 | `scripts/preflight.py` | 8319 | `.py` | `f15ad25bddcf5814f108f0b0b51110c5a72463a24c6b31bba524edfd3a2096a8` | — |
 | `scripts/prepare_v1.py` | 7578 | `.py` | `80b3e1491d434cc82af7afe161534120cca419447bfdc37a5089d0e2c076874d` | — |
 | `scripts/rebuild_sentence_json.py` | 2997 | `.py` | `c15beb0b8873d89a2efde8e8f39721ab733cc97b42b57574cc3b786d99727b57` | — |
-| `supplementary/README.md` | 7158 | `.md` | `90364f03a8b09438524fac776177b7d756f030fed4889c514ebf4d613fbe8680` | — |
+| `supplementary/README.md` | 7155 | `.md` | `9c59ce723a6c53354540806b2af8e20266fced33f69fa6a22f57f7390107cfd7` | — |
 | `supplementary/code/robustness.py` | 20861 | `.py` | `111b7f291067f8914a723e9c80bab0c36115222033704e0fb0d64c1187e15ba1` | — |
 | `supplementary/tables/S01_各篇平均余弦距离.csv` | 2607 | `.csv` | `3794533c4d28944bb4941c9135c6e27e1e27cf1f10539c035e30746aa46e6541` | — |
 | `supplementary/tables/S02_IQR检验.csv` | 903 | `.csv` | `c90c937b261060bb8fc4951c59ec125782e7e5b7099c45c55f5649d186c2f8b4` | — |

@@ -1,13 +1,13 @@
 # 《庄子》篇目嵌入距离数据集（SikuBERT / BGE-M3 / Qwen3-Embedding）
 
 《庄子》33 篇在四个文本嵌入模型下与参照集的平均余弦距离及排名，配套论文
-**《说剑》篇的文本归属与《庄子》文献系统再考——基于SikuBERT的《庄子》篇目研究**（已待刊，按编辑部要求做最后修改中）。
+**《〈庄子〉篇际关系再考——基于多嵌入模型的篇章向量综合研究》**（已待刊，按编辑部要求做最后修改中）。
 
 > **分批发布**：当前为 `v0.2.0` —— 在 `v0.1.0`（图表 + 分析代码 + 白文语料切分 + 四模型加权平均结果）基础上，
-> 补齐**五个模型的句向量**与**S01–S15 附表、稳健性检验代码**。论文已待刊；期刊 / 年份 / DOI 等待刊信息、
-> 定稿论文题目、PNG 绘图脚本与精简依赖将随 `v1.0.0` 发布，交接见 [`docs/V1_HANDOFF.md`](docs/V1_HANDOFF.md)。
+> 补齐**四个模型的句向量**与**S01–S15 附表、稳健性检验代码**。论文已待刊；期刊 / 年份 / DOI 等
+> 待刊信息、作者 / 单位 / ORCID、PNG 绘图脚本与精简依赖将随 `v1.0.0` 发布，交接见 [`docs/V1_HANDOFF.md`](docs/V1_HANDOFF.md)。
 
-- 关联论文：《说剑》篇的文本归属与《庄子》文献系统再考——基于SikuBERT的《庄子》篇目研究（已待刊；期刊 / 年份待编辑部确认后填）
+- 关联论文：《〈庄子〉篇际关系再考——基于多嵌入模型的篇章向量综合研究》（已待刊；期刊 / 年份待编辑部确认后填）
 - 数据集版本：`v0.2.0`
 - Zenodo DOI：待 `v1.0.0` 归档后回填
 - 许可：CC BY 4.0（官方全文见 `LICENSE`）
@@ -22,7 +22,7 @@
 │   └── README.md            # 方法、复现命令与已知障碍
 ├── results/                  # 四模型加权平均结果：4 × (1 JSON + 5 PDF)
 │   └── README.md
-├── data/embeddings/          # 五模型句向量：<模型>/{sentence_vectors.npy, meta.json}
+├── data/embeddings/          # 四模型句向量：<模型>/{sentence_vectors.npy, meta.json}
 ├── supplementary/            # S01–S15 附表 + robustness.py + 说明
 │   ├── README.md            # 底本、模型参数、附表清单、复现须知
 │   ├── code/robustness.py
@@ -33,7 +33,7 @@
 │   ├── EMBEDDINGS.md        # 句向量规格、行序、归一化与复现
 │   ├── EMBEDDING_CONVERSION_REPORT.md  # JSON→NPY 转换报告（自动生成）
 │   ├── PUBLISHING.md        # 发布流程与许可决策
-│   └── V1_HANDOFF.md        # 十二月初交接清单
+│   └── V1_HANDOFF.md        # 论文定稿后交接清单
 ├── scripts/
 │   ├── preflight.py         # 入库前体检（清单 / 体积 / 凭证 / 隐私疑似）
 │   ├── prepare_v1.py        # v1 批次分类、体积检查、断点续跑入库
@@ -42,6 +42,7 @@
 ├── MANIFEST.md              # 自动生成的文件清单 + SHA-256
 ├── CITATION.cff             # 引用元数据
 ├── .zenodo.json             # Zenodo 归档元数据
+├── .gitattributes           # 强制 LF，保证 MANIFEST 哈希与远端一致
 └── LICENSE                  # CC BY 4.0 官方全文
 ```
 
@@ -53,7 +54,7 @@
 | v0.1.0 | `figures/*.png` | 四张单模型排名图 + 一张 2×2 总览图 | 2130×2849 / 3569×3543 |
 | v0.1.0 | `code/` | 3 个 Python 脚本 + 《庄子》白文 `zhuangzi.txt` + 3 份切分 JSON + `requirements.txt` | 9 文件 |
 | v0.1.0 | `results/` | 四模型加权平均结果：4 份 `analysis_*.json`（含距离矩阵 / 聚类 / t-SNE）+ 20 张 PDF | 24 文件 + 1 说明 |
-| **v0.2.0** | `data/embeddings/` | **五个模型的句级向量**：`sentence_vectors.npy` + `meta.json` | 4226 句 × (768 / 1024 / 4096) 维，float32，合计 127.94 MB |
+| **v0.2.0** | `data/embeddings/` | **四个模型的句级向量**：`sentence_vectors.npy` + `meta.json` | 4226 句 × (768 / 1024 / 4096) 维，float32，合计 111.43 MB |
 | **v0.2.0** | `supplementary/tables/` | **S01–S15 附表**（含按模型拆分的 S04 / S05 / S09） | 24 个 CSV，UTF-8 with BOM |
 | **v0.2.0** | `supplementary/` | 稳健性检验脚本、底本与模型参数说明、复现须知 | 3 文件 |
 | **v0.2.0** | `docs/EMBEDDINGS.md`、`docs/EMBEDDING_CONVERSION_REPORT.md` | 向量规格与转换报告 | 2 文件 |
@@ -66,24 +67,23 @@
 
 ## 数据说明
 
-- 四个正文模型：SikuBERT、BGE-M3、Qwen3-Embedding-0.6B、Qwen3-Embedding-8B；`embeddings.zip` 另附 `bge_large_zh_v1.5` 句向量（用途待确认，见 `docs/EMBEDDINGS.md`）
+- 四个模型：SikuBERT、BGE-M3、Qwen3-Embedding-0.6B、Qwen3-Embedding-8B
 - 指标：句向量 L2 归一化后按句字数加权平均得篇章向量，再以 `1 − cosine similarity` 得 33×33 篇间距离矩阵，按行取均值得平均余弦距离（`rank` 降序，1 = 距离最大）
 - 聚合策略：`weighted_mean`；`figures/` 与 `results/` 两批数值已核对同源
 - 主要观察：四个模型下《说剑》的平均余弦距离均列 33 篇之首（rank 1）
 - **语料底本**：海源阁旧藏南宋湖北刻本《庄子》，据《中华再造善本》影印本逐字录入正文；4226 个句段，正文 65207 字（不计标点）
 - **模型标识与参数**：`SIKU-BERT/sikubert`(768)、`BAAI/bge-m3`(1024)、`Qwen/Qwen3-Embedding-0.6B`(1024)、`Qwen/Qwen3-Embedding-8B`(4096)；最大长度 512、批大小 64、句向量 L2 归一化、无查询指令。详见 `supplementary/README.md`
 - 文件导出时间：2026-04-27（源压缩包时间戳，待与生成日志核对）
-- 仍待补（v1.0.0）：`/nfs/pretrains/...` 硬编码路径改为可配置、精简 `requirements.txt`、`figures/` PNG 绘图脚本、第五模型用途、论文定稿信息
+- 仍待补（v1.0.0）：`/nfs/pretrains/...` 硬编码路径改为可配置、精简 `requirements.txt`、`figures/` PNG 绘图脚本、论文定稿信息
 
 > 若后续批次涉及扫描件或 PDF，「PDF 页序 ↔ 书页」的换算公式必须写进
 > `docs/DATA_DICTIONARY.md`；本批为结构化数据，无换算需求。
 
-## 待确认
+## 已确认（2026-12-01）
 
-- **论文题名不一致**：本页及 `CITATION.cff` / `.zenodo.json` 用《说剑》篇的文本归属与《庄子》文献系统再考——基于SikuBERT的《庄子》篇目研究；
-  `supplementary/README.md` 用《〈庄子〉篇际关系再考——基于多嵌入模型的篇章向量综合研究》，疑为审稿后改题。
-  本批**不擅自改动**题名，待作者确认后统一回填三处元数据。
-- **`bge_large_zh_v1.5` 的用途与权重标识**：随附材料未列此模型，已按目录名如实收录，未做推测性标注。
+- 论文题名统一为**《〈庄子〉篇际关系再考——基于多嵌入模型的篇章向量综合研究》**，README / `CITATION.cff` / `.zenodo.json` / `figures/README.md` 已同步。
+- `embeddings.zip` 中的 `bge_large_zh_v1.5` **未用于本研究**，已从仓库移除；当前只保留四个正文模型（`data/embeddings/` 共 111.43 MB）。
+- 作者 / 单位 / ORCID、期刊 / 年份 / DOI **暂不填写**，待定稿后回填；论文全文 PDF 默认不公开。
 
 ## 引用方式
 
@@ -107,9 +107,10 @@
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | v0.1.0 | 2026-11-26 | 图表、分析代码、白文语料切分与四模型加权平均结果（49 文件，约 10 MB） |
-| v0.2.0 | 2026-11-30 | 五模型句向量（`.npy` + `meta.json`，127.94 MB）、S01–S15 附表与稳健性脚本、底本与模型参数说明、转换与重建脚本 |
-| v1.0.0 | 待定（论文定稿后） | 定稿论文信息、题名统一、Zenodo DOI、精简依赖与绘图脚本 |
+| v0.2.0 | 2026-11-30 | 四模型句向量（`.npy` + `meta.json`，111.43 MB）、S01–S15 附表与稳健性脚本、底本与模型参数说明、转换与重建脚本 |
+| v0.2.0 校正 | 2026-12-01 | 统一论文题名；移除未使用的 `bge_large_zh_v1.5`；`v0.2.0` tag 重建到校正后提交（未被外部引用、未触发 Zenodo 归档） |
+| v1.0.0 | 待定（论文定稿后） | 作者 / 单位 / ORCID、期刊 / 年份 / DOI、Zenodo DOI、精简依赖与绘图脚本 |
 
 ## 联系
 
-{{作者 / 邮箱 / ORCID；待作者确认后填入}}
+{{作者 / 邮箱 / ORCID；待论文定稿后填入}}

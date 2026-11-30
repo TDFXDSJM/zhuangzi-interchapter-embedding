@@ -1,15 +1,20 @@
 # 发布流程备忘
 
-> 状态（2026-11-30）：**v0.2.0 已上线** — `https://github.com/TDFXDSJM/zhuangzi-interchapter-embedding`
+> 状态（2026-12-01）：**v0.2.0 已上线** — `https://github.com/TDFXDSJM/zhuangzi-interchapter-embedding`
 > （public、默认分支 `main`、tag `v0.1.0` 与 `v0.2.0`）。
-> v0.2.0 新增五模型句向量（127.94 MB）与 S01–S15 附表、稳健性检验脚本；
-> 推送后按 SHA-256 抽查远端二进制。论文已待刊、按编辑部要求做最后修改；许可 CC BY 4.0。
-> **v1.0.0 待论文定稿**：统一题名、期刊 / 年份 / DOI、Zenodo 归档，交接见 `docs/V1_HANDOFF.md`。
+> v0.2.0 收录四模型句向量（111.43 MB）与 S01–S15 附表、稳健性检验脚本；
+> 推送后按 SHA-256 抽查远端二进制。论文题名已统一为
+> **《〈庄子〉篇际关系再考——基于多嵌入模型的篇章向量综合研究》**；论文已待刊、按编辑部要求做最后修改；许可 CC BY 4.0。
+> **v1.0.0 待论文定稿**：作者 / 单位 / ORCID、期刊 / 年份 / DOI、Zenodo 归档，交接见 `docs/V1_HANDOFF.md`。
 >
-> 补丁记录（2026-12-01）：`v0.2.0` 发布后约 30 分钟内，发现 Windows `core.autocrlf` 把 10 个文本文件的
+> 补丁记录一（2026-12-01）：`v0.2.0` 发布后约 30 分钟内，发现 Windows `core.autocrlf` 把 10 个文本文件的
 > 工作副本转成 CRLF，使 `MANIFEST.md` 记录的 SHA-256 与远端 raw（LF）不一致。已加 `.gitattributes`
 > 强制 `eol=lf`、重新生成 `MANIFEST.md`，并把 `v0.2.0` tag 重建到修正后的提交。该 tag 当时**尚未被外部
 > 引用、未触发 Zenodo 归档**，故冻结地址不变；二进制 `.npy`、CSV、PNG、PDF 均不受影响，抽查一致。
+>
+> 补丁记录二（2026-12-01）：作者确认论文题名统一为《〈庄子〉篇际关系再考——基于多嵌入模型的篇章向量综合研究》，
+> 第五模型 `bge_large_zh_v1.5` 未使用并移除；作者 / 单位 / ORCID 与期刊 / 年份 / DOI 按作者要求**暂不填写**。
+> `v0.2.0` tag 再次重建到校正后提交；该 tag 发布不足一小时、**未被外部引用、未触发 Zenodo 归档**，冻结地址不变。
 
 ## 论文注释里的地址
 
@@ -27,10 +32,10 @@
 | 版本 | 内容 | 时机 |
 |---|---|---|
 | `v0.1.0` | `figures/`（5 PNG + 1 CSV）、`code/`（3 脚本 + 白文语料 + 3 切分 JSON + requirements）、`results/`（4×(1 JSON + 5 PDF)） | 已发布 2026-11-26 |
-| `v0.2.0` | `data/embeddings/`（5 模型 `.npy` + `meta.json`，127.94 MB）、`supplementary/`（S01–S15 共 24 CSV + `robustness.py` + README）、`docs/EMBEDDINGS.md` 与转换报告、两个转换/重建脚本 | 已发布 2026-11-30 |
-| `v1.0.0` | 定稿论文信息（题名统一、作者 / 期刊 / 年份 / DOI）、Zenodo 归档与正式 DOI、精简依赖、PNG 绘图脚本 | 论文定稿后 |
+| `v0.2.0` | `data/embeddings/`（4 模型 `.npy` + `meta.json`，111.43 MB）、`supplementary/`（S01–S15 共 24 CSV + `robustness.py` + README）、`docs/EMBEDDINGS.md` 与转换报告、两个转换/重建脚本 | 已发布 2026-11-30，2026-12-01 校正 |
+| `v1.0.0` | 定稿论文信息（作者 / 单位 / ORCID、期刊 / 年份 / DOI）、Zenodo 归档与正式 DOI、精简依赖、PNG 绘图脚本 | 论文定稿后 |
 
-- **为什么不是 `v1.0.0`**：原定 `v1.0.0` 需含论文定稿信息，而本批只到数据与补充材料，期刊 / 年份 / DOI 与题名均未定，故先发 `v0.2.0`，把 `v1.0.0` 留给正式定稿。
+- **为什么不是 `v1.0.0`**：原定 `v1.0.0` 需含论文定稿信息，而本批只到数据与补充材料，期刊 / 年份 / DOI 与作者信息均未定（题名已定），故先发 `v0.2.0`，把 `v1.0.0` 留给正式定稿。
 - `v0.1.0` / `v0.2.0` 已推 GitHub 并打 tag；**Zenodo 归档随 `v1.0.0` 一起做**，正式 DOI 只留一个。
 
 ## v1.0.0 交接（论文定稿后）
@@ -38,16 +43,16 @@
 完整清单见 [`docs/V1_HANDOFF.md`](V1_HANDOFF.md)。要点：
 
 - 数据部分已提前完成，不再需要走 `incoming_v1/` 导入批次。
-- 你只需：给定稿论文信息（题名、作者 / 单位 / ORCID、期刊、年份、DOI）＋ 给一次性 PAT（勾 `repo`、7 天过期、用完撤销）；若要 Zenodo DOI，另在网页端授权。
-- 我执行：统一回填元数据 → 可选补 `paper/` → `preflight.py` → commit → push → 打 `v1.0.0` tag → Zenodo 归档 → DOI 回填 → 抽查远端。
+- 你只需：给定稿论文信息（作者 / 单位 / ORCID、期刊、年份、DOI）＋ 给一次性 PAT（勾 `repo`、7 天过期、用完撤销）；若要 Zenodo DOI，另在网页端授权。题名已确认，无需再给。
+- 我执行：回填元数据 → 可选补 `paper/` → `preflight.py` → commit → push → 打 `v1.0.0` tag → Zenodo 归档 → DOI 回填 → 抽查远端。
 - `scripts/prepare_v1.py` 保留为通用批次导入工具（分类、体积检查、断点续跑），只落盘与出报告，**不 commit、不 push**。
 
 **仍须先确认的点**：
 
 1. **论文全文 PDF 不默认公开** —— 待刊论文版权通常已转出版社，多数期刊对见刊前公开全文、自存档版本与禁运期有规定。默认只放论文的引用信息与数据可用性声明链接；`prepare_v1.py` 默认把论文类文件标为「待确认、不复制」，需 `--include-paper` 才纳入。
-2. **定稿题名** —— README / `CITATION.cff` / `.zenodo.json` 用《说剑》篇的文本归属与《庄子》文献系统再考——基于SikuBERT的《庄子》篇目研究；`supplementary/README.md` 用《〈庄子〉篇际关系再考——基于多嵌入模型的篇章向量综合研究》。疑为审稿后改题，须作者拍板后统一三处并填 `preferred-citation`。
+2. 题名**已确认**，作者 / 单位 / ORCID 与期刊信息按作者要求暂不填写，届时一并回填。
 
-**已解决（v0.2.0）**：embedding 体积与格式 —— 原始五个 `sentence.json` 合计约 1.01 GB、单文件 112–520 MB，全部超过 GitHub 100 MB 硬限；已流式转为 NPY 1.0 / float32，合计 127.94 MB，最大单文件 69,238,864 字节。行序与 `code/sentences.json` 逐条核对（不一致 0），维度、归一化、模型标识与复现方式见 `docs/EMBEDDINGS.md`。
+**已解决（v0.2.0）**：embedding 体积与格式 —— 原始 5 个 `sentence.json` 合计约 1.01 GB、单文件 112–520 MB，全部超过 GitHub 100 MB 硬限；已流式转为 NPY 1.0 / float32，仓库保留四模型 111.43 MB，最大单文件 69,238,864 字节。行序与 `code/sentences.json` 逐条核对（不一致 0），维度、归一化、模型标识与复现方式见 `docs/EMBEDDINGS.md`。
 
 ## 许可
 
@@ -68,7 +73,7 @@
 
 已由 `supplementary/README.md` 补齐：语料底本、句子切分规则、四模型权重标识与调用参数、正文方案与附表定义。
 仍待补：`/nfs/pretrains/...` 硬编码服务器模型路径改为可配置、`requirements.txt` 为含 CUDA 的全量 `pip freeze`（非最小依赖）、
-`figures/` 竖版 PNG 绘图脚本暂缺（`plot.py` 输出 16:9 横向 PDF）、`bge_large_zh_v1.5` 的用途与权重标识。详见 `code/README.md`。
+`figures/` 竖版 PNG 绘图脚本暂缺（`plot.py` 输出 16:9 横向 PDF）。详见 `code/README.md`。
 
 ## 入库前体检
 
@@ -94,6 +99,6 @@ python scripts/prepare_v1.py --src ../incoming_v1 --dest . --dry-run   # 通用�
 ## 体积限制
 
 GitHub 单文件硬上限 **100 MB**，仓库总量建议 < 1 GB。
-`v0.1.0` 为 9.85 MB；`v0.2.0` 新增 127.94 MB，累计约 138 MB。
+`v0.1.0` 为 9.85 MB；`v0.2.0` 收录 111.43 MB，累计约 121 MB。
 当前最大单文件为 `data/embeddings/Qwen3_Embedding_8B/sentence_vectors.npy`（69,238,864 字节）。
 原始 `sentence.json` 未入库，本地重建产物已由 `.gitignore` 排除。

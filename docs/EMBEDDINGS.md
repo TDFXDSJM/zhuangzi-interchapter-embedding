@@ -1,9 +1,10 @@
 # 句向量数据（embedding）
 
-> 本批新增。原始 `embeddings.zip` 中五个模型的 `sentence.json` 以 JSON **文本**存储浮点矩阵，
+> 本批新增。原始 `embeddings.zip` 中 5 个模型的 `sentence.json` 以 JSON **文本**存储浮点矩阵，
 > 单文件 112–520 MB、合计约 1.01 GB，全部超过 GitHub **100 MB 单文件硬限**。
-> 因此仓库只收录转换为 **NPY 1.0 / float32** 的二进制矩阵，合计 127.94 MB。
-> 逐模型转换结果与核对数据见 [`EMBEDDING_CONVERSION_REPORT.md`](EMBEDDING_CONVERSION_REPORT.md)。
+> 其中 `bge_large_zh_v1.5` 经作者确认**未用于本研究**，已从仓库移除；
+> 仓库只收录其余四个模型转换为 **NPY 1.0 / float32** 的二进制矩阵，合计 **111.43 MB**
+> （116,840,768 字节）。转换与核对数据见 [`EMBEDDING_CONVERSION_REPORT.md`](EMBEDDING_CONVERSION_REPORT.md)。
 
 ## 文件布局
 
@@ -21,19 +22,17 @@ data/embeddings/<模型>/
 | `bge_m3` | `BAAI/bge-m3` | 1024 | 17,309,776 | 正文四模型之一 |
 | `Qwen3_Embedding_0.6B` | `Qwen/Qwen3-Embedding-0.6B` | 1024 | 17,309,776 | 正文四模型之一 |
 | `Qwen3_Embedding_8B` | `Qwen/Qwen3-Embedding-8B` | 4096 | 69,238,864 | 正文四模型之一 |
-| `bge_large_zh_v1.5` | **未随材料提供** | 1024 | 17,309,776 | **附加句向量**：不进入正文方案，也不进入 S01–S15 附表 |
 
-> 关于第五个模型：`embeddings.zip` 内含该目录，但 `supplementary/README.md` 的
-> 模型参数表与 `supplementary/code/robustness.py` 的 `MODELS` 均只列上述四个模型。
-> 其权重标识、生成参数与用途**待作者确认**，此处按目录名如实收录，不做推测性标注，
-> 也不与 `results/` 中的结果对应（`results/` 无同名目录）。
+> 四个目录与 `results/` 的四个模型目录、`figures/` 汇总表的四列、S01–S15 附表的四个模型一一对应。
+> `embeddings.zip` 另含 `bge_large_zh_v1.5`，但 `supplementary/README.md` 的模型参数表、
+> `supplementary/code/robustness.py` 的 `MODELS` 与正文方案均不含它，故已从本仓库移除。
 
 ## 规格与约定
 
 - 格式：NumPy `.npy` **1.0**，`descr='<f4'`（float32、小端），`fortran_order=False`，
   `shape=(4226, dim)`，可直接 `np.load(...)`。
 - **行序**：第 `i` 行对应 `code/sentences.json` 第 `i` 条句段。转换时逐条核对
-  `text` / `source` / `index`，五个模型的不一致数均为 **0**。
+  `text` / `source` / `index`，四个模型的不一致数均为 **0**。
 - 句向量在原始数据中已作 **L2 归一化**；篇章向量按句字数（含标点）作 `weighted_mean`
   加权平均，且**不再归一化**。模型调用接口、句向量取法、最大长度与软件环境见
   [`supplementary/README.md`](../supplementary/README.md)「模型与参数」。

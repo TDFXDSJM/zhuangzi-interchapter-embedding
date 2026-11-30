@@ -1,12 +1,12 @@
 # Citation File Format 1.2.0
-# 论文待刊：authors / preferred-citation / doi 中的 {{ }} 待定稿后回填。
-# 题名待作者确认（见 README「待确认」），本批沿用原题名，不擅自改动。
+# 题名已确认为《〈庄子〉篇际关系再考——基于多嵌入模型的篇章向量综合研究》。
+# 按作者要求，authors / preferred-citation / doi 中的 {{ }} 暂不填写，待论文定稿后回填。
 
 cff-version: 1.2.0
 message: "If you use this dataset, please cite both the dataset (Zenodo DOI) and the associated paper."
 type: dataset
 title: "《庄子》篇目嵌入距离数据集：SikuBERT、BGE-M3 与 Qwen3-Embedding"
-abstract: "《庄子》33 篇在四个文本嵌入模型（SikuBERT、BGE-M3、Qwen3-Embedding-0.6B/8B）下的篇间平均余弦距离及排名；含五模型句级向量（NPY / float32）、分析代码、白文语料切分、篇级结果矩阵与聚类及 t-SNE 数据、图表，以及 S01–S15 附表与稳健性检验脚本。配套论文《说剑》篇的文本归属与《庄子》文献系统再考——基于SikuBERT的《庄子》篇目研究。"
+abstract: "《庄子》33 篇在四个文本嵌入模型（SikuBERT、BGE-M3、Qwen3-Embedding-0.6B/8B）下的篇间平均余弦距离及排名；含四模型句级向量（NPY / float32）、分析代码、白文语料切分、篇级结果矩阵与聚类及 t-SNE 数据、图表，以及 S01–S15 附表与稳健性检验脚本。配套论文《〈庄子〉篇际关系再考——基于多嵌入模型的篇章向量综合研究》。"
 authors:
   - family-names: "{{姓}}"
     given-names: "{{名}}"
@@ -26,9 +26,9 @@ keywords:
   - "BGE-M3"
   - "Qwen3-Embedding"
   - "说剑"
-# preferred-citation:  ← 论文待刊，期刊/年份/DOI 确认后取消注释并填写
+# preferred-citation:  ← 按作者要求暂不填写；期刊 / 年份 / DOI 确认后取消注释并补齐
 #   type: article
-#   title: "{{关联论文题目}}"
+#   title: "《〈庄子〉篇际关系再考——基于多嵌入模型的篇章向量综合研究》"
 #   authors:
 #     - family-names: "{{姓}}"
 #       given-names: "{{名}}"
