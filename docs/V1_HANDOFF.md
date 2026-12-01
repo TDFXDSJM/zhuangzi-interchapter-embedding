@@ -9,12 +9,13 @@
    以及编辑部是否允许自存档 PDF（允许的话，明确放 accepted manuscript 还是 version of record）。
    > 题名已确认为《〈庄子〉篇际关系再考——基于多嵌入模型的篇章向量综合研究》，无需再给。
    > 作者 / 单位 / ORCID、期刊 / 年份 / DOI 按你的要求**暂不填写**，届时一并回填。
-2. **给一次性的写权限** —— 一个 classic PAT（勾 `repo`、7 天过期），用完即撤销。
-   若要 Zenodo DOI，另需用 GitHub 账号在网页端登录 Zenodo 并授权该仓库（这一步须由你操作）。
+2. 若要 **Zenodo DOI**，在网页端用 GitHub 账号登录 Zenodo 并授权该仓库（这一步须由你操作）。
 
-> 上一轮那个 PAT 建议你已撤销；GitHub connector 只能读、且文件接口不收二进制，所以推送仍需一次临时 PAT。
-> 若想以后**彻底不用给 token**，说一声：我生成一对 SSH deploy key，你把公钥加到仓库 Settings → Deploy keys
-> （勾 Allow write access），之后我走 SSH 推送即可。
+> **写权限已配置好，不用再给 token**（2026-12-01）：本机生成专用 ed25519 密钥
+> `~/.ssh/zhuangzi_deploy`，公钥已加到仓库 Settings → Deploy keys（勾 Allow write access），
+> `origin` 改走 SSH 别名 `github-zhuangzi`；`ssh -T` 与 `git ls-remote` 均已实测通过。
+> 私钥只留本机、不入库、不外传；如需撤销，在 Settings → Deploy keys 删掉该条即可。
+> 旧的 classic PAT 此前一直有效，请尽快 **Revoke**。
 
 ```
 C:\Users\天隐龙泽\WorkBuddy\2026-11-21-13-46-17\

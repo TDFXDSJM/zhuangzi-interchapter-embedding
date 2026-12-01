@@ -15,6 +15,9 @@
 > 补丁记录二（2026-12-01）：作者确认论文题名统一为《〈庄子〉篇际关系再考——基于多嵌入模型的篇章向量综合研究》，
 > 第五模型 `bge_large_zh_v1.5` 未使用并移除；作者 / 单位 / ORCID 与期刊 / 年份 / DOI 按作者要求**暂不填写**。
 > `v0.2.0` tag 再次重建到校正后提交；该 tag 发布不足一小时、**未被外部引用、未触发 Zenodo 归档**，冻结地址不变。
+>
+> 通道变更（2026-12-01）：已配置 SSH deploy key（专用 ed25519 密钥、Allow write access），
+> `origin` 改走 SSH 别名 `github-zhuangzi`，此后推送不再需要 PAT；旧的 classic PAT 建议撤销。
 
 ## 论文注释里的地址
 
@@ -43,7 +46,7 @@
 完整清单见 [`docs/V1_HANDOFF.md`](V1_HANDOFF.md)。要点：
 
 - 数据部分已提前完成，不再需要走 `incoming_v1/` 导入批次。
-- 你只需：给定稿论文信息（作者 / 单位 / ORCID、期刊、年份、DOI）＋ 给一次性 PAT（勾 `repo`、7 天过期、用完撤销）；若要 Zenodo DOI，另在网页端授权。题名已确认，无需再给。
+- 你只需：给定稿论文信息（作者 / 单位 / ORCID、期刊、年份、DOI）；若要 Zenodo DOI，另在网页端授权。题名已确认，写权限已由 SSH deploy key 配好，**无需再给 PAT**。
 - 我执行：回填元数据 → 可选补 `paper/` → `preflight.py` → commit → push → 打 `v1.0.0` tag → Zenodo 归档 → DOI 回填 → 抽查远端。
 - `scripts/prepare_v1.py` 保留为通用批次导入工具（分类、体积检查、断点续跑），只落盘与出报告，**不 commit、不 push**。
 
@@ -67,7 +70,7 @@
 - `code/vectorize.py:5` 的个人邮箱注释**已随 `v0.1.0` 公开、不可撤回**；如需移除，须出新版本并说明。
 - `results/` 的 20 张 PDF 元数据只有 Matplotlib 的 Creator / Producer，无署名；`wsl.docx`（含本地用户名线索）未纳入；源目录为只读复制，未改动、未删除任何文件。
 - `supplementary/` 的 CSV 中文文件名在解压时按 `cp437 → utf-8` 修复（源 zip 未设 UTF-8 flag），未改动内容。
-- **不要把 token 写进仓库或任何文档**；推送后已从本地 remote 清除凭据。
+- **不要把 token 写进仓库或任何文档**；本地 `origin` 已改走 SSH，不含任何凭据。
 
 ## 复现障碍（v1.0.0 补）
 
