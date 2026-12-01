@@ -13,9 +13,13 @@
 
 > **写权限已配置好，不用再给 token**（2026-12-01）：本机生成专用 ed25519 密钥
 > `~/.ssh/zhuangzi_deploy`，公钥已加到仓库 Settings → Deploy keys（勾 Allow write access），
-> `origin` 改走 SSH 别名 `github-zhuangzi`；`ssh -T` 与 `git ls-remote` 均已实测通过。
+> `origin` 改走 SSH 别名 `github-zhuangzi`；`git ls-remote origin` 与 `git push --dry-run origin main`
+> 均已实测通过（deploy key 认证回显 `Hi TDFXDSJM/zhuangzi-interchapter-embedding`）。
 > 私钥只留本机、不入库、不外传；如需撤销，在 Settings → Deploy keys 删掉该条即可。
 > 旧的 classic PAT 此前一直有效，请尽快 **Revoke**。
+>
+> 小坑：Git Bash 内直接 `ssh -T git@github-zhuangzi` 会因中文用户名 / config 读取问题失败，
+> 这不代表通道异常；验证请用 `git ls-remote origin`，详见 `docs/PUBLISHING.md`「本地 SSH 通道验证」。
 
 ```
 C:\Users\天隐龙泽\WorkBuddy\2026-11-21-13-46-17\

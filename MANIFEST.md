@@ -1,6 +1,6 @@
 # 数据清单（由 scripts/preflight.py 自动生成，请勿手改）
 
-- 生成时间：2026-12-01T10:09:16+08:00
+- 生成时间：2026-12-01T11:33:45+08:00
 - 扫描根目录：`C:\Users\天隐龙泽\WorkBuddy\2026-11-21-13-46-17\dh-data-repo`
 - 文件数：90
 - 总体积：121.48 MB
@@ -33,8 +33,8 @@
 | `docs/DATA_DICTIONARY.md` | 10801 | `.md` | `862154ba76e2014e1cebf81956fc75a8ec54f35ee62b7aaea66aef698ef7701a` | — |
 | `docs/EMBEDDINGS.md` | 4157 | `.md` | `cbc230d53d7ace93cc8bd010751440fd5ca567d5bed9a693635287d45975257f` | — |
 | `docs/EMBEDDING_CONVERSION_REPORT.md` | 1605 | `.md` | `d72fd6ec55b5f80fb6f852e3d7163bdd400f65f4edebd37a2f494f91d1650ea1` | — |
-| `docs/PUBLISHING.md` | 8637 | `.md` | `a0ebb4d55481b8e5ebacf13900648da0600ab648593d7de3717106ba55738537` | — |
-| `docs/V1_HANDOFF.md` | 5192 | `.md` | `db2cac554aa8c3c01818fa7f0b5fff22808863e80ecbee6ac5414e0b4de3cd8b` | — |
+| `docs/PUBLISHING.md` | 9995 | `.md` | `cfc1718a18cbfdf056766f8a331201a36135175f886bba366830fc73342bfc1f` | — |
+| `docs/V1_HANDOFF.md` | 5541 | `.md` | `76ddc36bca54989a9f1b1203e27a74a9613bd6b348f9035da89e365427919b0d` | — |
 | `figures/README.md` | 2979 | `.md` | `affa1e824bf2258ea6c7bfbdac5025276dc1e8bafb8138439be1ee21176f4982` | — |
 | `figures/avg_distance_full_table.csv` | 3494 | `.csv` | `16ad4563815501bb114da6c6206a8b87010a2f9fce4f9830f91fa79357d02cd1` | — |
 | `figures/fig_mean_distance_bge_m3.png` | 312667 | `.png` | `e6d162ffbe674bde477021ce801cbe9205fc30e2ae4d217fbcd9e5615e02731b` | — |

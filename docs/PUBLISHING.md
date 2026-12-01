@@ -19,6 +19,30 @@
 > 通道变更（2026-12-01）：已配置 SSH deploy key（专用 ed25519 密钥、Allow write access），
 > `origin` 改走 SSH 别名 `github-zhuangzi`，此后推送不再需要 PAT；旧的 classic PAT 建议撤销。
 
+### 本地 SSH 通道验证（2026-12-01 复核）
+
+实际推送由 `git` 发起，已实测 `git ls-remote origin` 与 `git push --dry-run origin main` 均成功
+（`Everything up-to-date`），deploy key 认证回显
+`Hi TDFXDSJM/zhuangzi-interchapter-embedding! You've successfully authenticated`。
+因此 `v1.0.0` 直接 `git push` 即可，无需 PAT。
+
+注意：Git Bash 自带的 `/usr/bin/ssh` 在这台**中文用户名**机器上不自动读取
+`C:\Users\天隐龙泽\.ssh\config`，且内部 `~` 展开会按 GBK 处理中文路径，
+所以直接执行 `ssh -T git@github-zhuangzi` 会报 `Could not resolve hostname github-zhuangzi`
+或 `no such identity`。**这不代表推送通道坏了**——`git` 走的是另一套 ssh，已实测正常。
+需要手动验证时用以下任一方式（推荐前两个）：
+
+```bash
+git ls-remote origin                    # 只读，最快
+git push --dry-run origin main          # 含认证与写权限协商
+ssh -F /dev/null -i 'C:/Users/天隐龙泽/.ssh/zhuangzi_deploy' \
+    -o IdentitiesOnly=yes -o StrictHostKeyChecking=no \
+    -o UserKnownHostsFile=/dev/null -l git -T github.com
+```
+
+第三条用绝对路径绕开 config 与 `~` 展开，`-F /dev/null` / `UserKnownHostsFile=/dev/null`
+只用于一次性诊断，不写入本机配置。不要为此改动 `origin` 或 `~/.ssh/config`。
+
 ## 论文注释里的地址
 
 | 形式 | 地址 | 状态 | 适合 |
